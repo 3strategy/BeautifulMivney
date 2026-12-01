@@ -51,6 +51,7 @@ jobs:
         run: |
           bundle install --without development
           bundle exec jekyll build --trace --baseurl "${{ steps.pages.outputs.base_path }}"
+          grep -q 'id="main-navbar"' _site/labs/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

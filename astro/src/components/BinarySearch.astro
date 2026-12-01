@@ -98,8 +98,8 @@ const values = [3, 8, 12, 17, 23, 31, 42, 57, 68];
   .lab {
     margin-block: 1.5rem;
     padding: clamp(.9rem, 4vw, 1.75rem);
-    background: #fff;
-    border: 1px solid #d7e0e5;
+    background: var(--navbar-col, #fff);
+    border: 1px solid var(--navbar-border-col, #d7e0e5);
     border-radius: .65rem;
   }
 
@@ -112,7 +112,7 @@ const values = [3, 8, 12, 17, 23, 31, 42, 57, 68];
     border-radius: .35rem;
   }
 
-  input { width: 5rem; }
+  input { width: 5rem; color: inherit; background: var(--page-col, #fff); }
   button { color: #fff; background: #185a62; font-weight: 700; cursor: pointer; }
   button:disabled { color: #46555d; background: #e8edf0; cursor: default; }
 
@@ -135,7 +135,7 @@ const values = [3, 8, 12, 17, 23, 31, 42, 57, 68];
     font-variant-numeric: tabular-nums;
   }
 
-  li[data-state="probe"] { border: 2px solid #125a95; background: #e3f0ff; }
-  li[data-state="found"] { border: 2px solid #196340; background: #d1f4df; }
-  li[data-state="discarded"] { color: #59686e; text-decoration: line-through; }
+  li[data-state="probe"] { border: 2px solid #125a95; background: #e3f0ff; color: #18252d; }
+  li[data-state="found"] { border: 2px solid #196340; background: #d1f4df; color: #18252d; }
+  li[data-state="discarded"] { opacity: .7; text-decoration: line-through; }
 </style>
