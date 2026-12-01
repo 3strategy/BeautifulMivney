@@ -1,0 +1,141 @@
+---
+const values = [3, 8, 12, 17, 23, 31, 42, 57, 68];
+---
+<section class="lab" data-binary-search aria-label="תרגיל חיפוש בינארי">
+  <form>
+    <label>ערך לחיפוש <input dir="ltr" type="number" step="1" value="42" required /></label>
+    <button type="submit" disabled>התחלת חיפוש</button>
+  </form>
+  <ol dir="ltr" role="list" aria-label="המערך הממוין">
+    {values.map((value) => <li>{value}</li>)}
+  </ol>
+  <p role="status">השוו את הערך לחיפוש לאיבר האמצעי.</p>
+  <button type="button" disabled>צעד</button>
+  <noscript><p>כדי להפעיל את התרגיל, יש לאפשר JavaScript בדפדפן.</p></noscript>
+</section>
+
+<script>
+  for (const lab of document.querySelectorAll('[data-binary-search]')) {
+    const form = lab.querySelector('form')!;
+    const input = form.querySelector('input')!;
+    const start = form.querySelector('button')!;
+    const step = lab.querySelector<HTMLButtonElement>('button[type="button"]')!;
+    const status = lab.querySelector<HTMLElement>('[role="status"]')!;
+    const cells = [...lab.querySelectorAll('li')];
+    const values = cells.map((cell) => Number(cell.textContent));
+
+    let target = input.valueAsNumber;
+    let low = 0;
+    let high = values.length - 1;
+    let comparisons = 0;
+    let found: number | undefined;
+
+    function midpoint() {
+      return Math.floor((low + high) / 2);
+    }
+
+    function render(message: string) {
+      const searching = found === undefined && low <= high;
+      cells.forEach((cell, index) => {
+        const state = index === found ? 'found'
+          : index < low || index > high ? 'discarded'
+          : searching && index === midpoint() ? 'probe'
+          : 'active';
+        cell.dataset.state = state;
+      });
+
+      status.textContent = message;
+      step.disabled = !searching;
+    }
+
+    function showMidpoint() {
+      render('מחפשים את ' + target + '. האיבר האמצעי הוא ' + values[midpoint()] + '.');
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      target = input.valueAsNumber;
+      low = 0;
+      high = values.length - 1;
+      comparisons = 0;
+      found = undefined;
+      showMidpoint();
+    });
+
+    step.addEventListener('click', () => {
+      const mid = midpoint();
+      const value = values[mid];
+      comparisons += 1;
+
+      if (target === value) {
+        found = mid;
+        render('נמצא הערך ' + target + ' באינדקס ' + mid + '. מספר ההשוואות: ' + comparisons + '.');
+        return;
+      }
+
+      const keepLeft = target < value;
+      if (keepLeft) {
+        high = mid - 1;
+      } else {
+        low = mid + 1;
+      }
+
+      if (low > high) {
+        render('טווח החיפוש התרוקן. הערך ' + target + ' לא נמצא. מספר ההשוואות: ' + comparisons + '.');
+        return;
+      }
+
+      const side = keepLeft ? 'השמאלי' : 'הימני';
+      render('השווינו ל־' + value + '. נשאר החצי ' + side + ', והאיבר האמצעי בו הוא ' + values[midpoint()] + '.');
+    });
+
+    start.disabled = false;
+    showMidpoint();
+  }
+</script>
+
+<style>
+  .lab {
+    margin-block: 1.5rem;
+    padding: clamp(.9rem, 4vw, 1.75rem);
+    background: #fff;
+    border: 1px solid #d7e0e5;
+    border-radius: .65rem;
+  }
+
+  form, label { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+
+  button, input {
+    font: inherit;
+    padding: .45rem .7rem;
+    border: 1px solid #365864;
+    border-radius: .35rem;
+  }
+
+  input { width: 5rem; }
+  button { color: #fff; background: #185a62; font-weight: 700; cursor: pointer; }
+  button:disabled { color: #46555d; background: #e8edf0; cursor: default; }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: clamp(.15rem, 1vw, .4rem);
+    margin-block: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    border: 1px solid #a3b7bf;
+    border-radius: .3rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  li[data-state="probe"] { border: 2px solid #125a95; background: #e3f0ff; }
+  li[data-state="found"] { border: 2px solid #196340; background: #d1f4df; }
+  li[data-state="discarded"] { color: #59686e; text-decoration: line-through; }
+</style>
