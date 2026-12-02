@@ -212,6 +212,7 @@ navbar-links:
         - 03b One-shot GitHub Pages: "/agentic/03b-1shot-github-markdown-site"
         - 03c One-shot+ Jekyll WSL: "/agentic/03c-1shot-github-jekyll-with-local-wsl-bundle"
         - 03d אתר Jekyll בעברית מפרומפט אחד: "/agentic/03d-jekyll-remote-theme-bidi-wsl"
+        - איך עובד bundle exec jekyll serve: "/labs/jekyll-serve/"
     - Codex switches: "/agentic/codex-switches-and-agent-environment-he"
     # - Claude prompts: "https://code.claude.com/docs/en/prompt-library"
     # - "לוז": "https://docs.google.com/document/d/1u3RmwIEnwEDxYcjg6CX6RT9imPjM7Ao5/edit"

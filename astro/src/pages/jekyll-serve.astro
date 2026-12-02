@@ -1,0 +1,52 @@
+---
+import BuildBench from '../components/BuildBench.astro';
+import requestDiagram from '../assets/jekyll-request.svg?raw';
+
+const title = 'מה קורה כשמריצים bundle exec jekyll serve?';
+const description = 'מפקודת Ruby אחת ועד דף בדפדפן המקומי, עם הדמיה של בנייה, שמירה ורענון.';
+const home = import.meta.env.BASE_URL.replace(/\/labs\/?$/, '/');
+const words = [
+  ['bundle', 'מפעילים את Bundler, מנהל חבילות ה־Ruby של הפרויקט. חבילה כזאת נקראת gem.'],
+  ['exec', 'מבקשים מ־Bundler להריץ את הפקודה הבאה עם החבילות שב־Gemfile ובגרסאות שנקבעו ב־Gemfile.lock.'],
+  ['jekyll', 'מריצים את מחולל האתרים Jekyll. הוא משלב תוכן Markdown עם תבניות ובונה קובצי HTML.'],
+  ['serve', 'בונים את האתר, מפעילים שרת מקומי ועוקבים אחר שינויים בקובצי המקור כדי לבנות מחדש.'],
+];
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title><meta name="description" content={description} />
+  {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+</head>
+<body>
+  <header data-standalone-header><a href={home}>מבנה נתונים</a></header>
+  <main data-lab-lesson data-menu-set="agentic" class="serve-page" dir="rtl">
+    <div class="intro">
+      <h1 aria-label={title} dir="ltr">bundle exec <br/><em>jekyll serve</em></h1>
+      <div><h2>מה קורה כשלוחצים Enter?</h2><p>קודם Jekyll מעבד את קובצי ה־Markdown והתבניות וכותב אתר סטטי לתיקיית <bdi><code>_site</code></bdi>. כשהדפדפן מבקש דף, השרת המקומי מגיש את קובץ ה־HTML שכבר נבנה. כתובת ברירת המחדל היא <bdi>http://localhost:4000</bdi>.</p></div>
+    </div>
+    <BuildBench />
+    <section aria-label="פירוק הפקודה" class="words">{words.map(([word, meaning]) =>
+      <div dir="rtl"><h2 dir="ltr">{word}</h2><p>{meaning}</p></div>)}</section>
+    <details><summary>מי מבקש את הדף ממי?</summary><figure dir="ltr" role="img" aria-label="הדפדפן שולח בקשת GET לשרת המקומי. השרת מחזיר את תוכן קובץ ה־HTML שנבנה."><Fragment set:html={requestDiagram}/></figure></details>
+    <p class="tip">לרענון אוטומטי בדפדפן הוסיפו <bdi><code>--livereload</code></bdi> לפקודה. לסיום הריצה לחצו <kbd dir="ltr">Ctrl+C</kbd> בטרמינל.</p>
+    <p class="sources"><a href="https://bundler.io/man/bundle-exec.1.html">מדריך Bundler</a> · <a href="https://jekyllrb.com/docs/usage/">מדריך Jekyll</a></p>
+  </main>
+</body>
+</html>
+<style>
+  :global(body:has(.serve-page)){margin:0;background:#f3f1e9;color:#1b2928}
+  header,.serve-page{box-sizing:border-box;width:min(74rem,calc(100% - 2rem));margin-inline:auto;font-family:system-ui,sans-serif}
+  header{padding-block:1rem}.serve-page{padding-block:clamp(1.5rem,5vw,4rem);line-height:1.65}
+  :global(.navbar-custom) ~ .serve-page{margin-block-start:var(--navbar-height,5rem)}
+  .intro{direction:ltr;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:3rem;margin-bottom:2rem}
+  .intro>div{direction:rtl}.serve-page h1{color:#202e30;text-align:left;letter-spacing:-.07em;font:700 clamp(2.7rem,6vw,5.6rem)/.98 ui-monospace,monospace;margin:0;letter-spacing:-.075em}
+  h1 em{font-style:normal;color:#176c61}h1::before{content:'$ ';color:#a85333;font-size:.53em;vertical-align:middle}
+  .intro h2{margin:0;font-size:clamp(1.45rem,3vw,2rem)}.intro p,.words p{margin:.5rem 0 0}
+  .words{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin:2rem 0}.words>div{border-top:2px solid #37766d;padding:.75rem 0}.words h2{font:700 1.5rem monospace;margin:0;text-align:left;color:#176c61}
+  details{border-block:1px solid #abb8ae;padding:1rem 0}summary{font-weight:700;cursor:pointer}figure{max-width:37rem;margin:1rem auto}figure :global(svg){width:100%;height:auto}
+  a{color:#155e56;text-underline-offset:.2em}.sources{font-size:.9rem}.tip{margin-block:1.1rem}.tip code{color:#155e56}kbd,code{font-family:monospace}
+  @media(max-width:48rem){.intro{grid-template-columns:1fr;gap:1rem}.words{grid-template-columns:1fr 1fr}}
+  @media(max-width:27rem){.words{grid-template-columns:1fr;gap:.5rem}}
+</style>
