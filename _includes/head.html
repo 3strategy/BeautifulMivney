@@ -139,8 +139,9 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% else %}
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ page.url | absolute_url | strip_index }}">
-  <link rel="canonical" href="{{ page.url | absolute_url | strip_index }}">
+  {% assign generated_url = page.url | absolute_url | strip_index %}
+  <meta property="og:url" content="{{ page.canonical_url | default: generated_url }}">
+  <link rel="canonical" href="{{ page.canonical_url | default: generated_url }}">
   {% endif %}
 
   {% if img != "" and img != site.avatar %}

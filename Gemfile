@@ -18,3 +18,6 @@ gem "jekyll", "~> 4.4"
 gem "rouge", ">= 3.30"
 
 gemspec
+
+# Read generated Astro lessons into the shared Jekyll layout.
+gem "nokogiri", "~> 1.18"

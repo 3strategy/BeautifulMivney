@@ -1,0 +1,54 @@
+---
+const { title, description, menu_set } = Astro.props.frontmatter;
+const home = import.meta.env.BASE_URL.replace(/\/labs\/$/, '/');
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    <title>{title} | מבנה נתונים</title>
+  </head>
+  <body>
+    <header data-standalone-header>
+      <nav aria-label="ניווט ראשי">
+        <a href={home}>מבנה נתונים</a>
+      </nav>
+    </header>
+    <main data-lab-lesson data-menu-set={menu_set} dir="rtl">
+      <h1>{title}</h1>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body:has(> [data-standalone-header]) {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #18252d;
+    background: #f6f8fa;
+  }
+
+  [data-standalone-header] {
+    background: #fff;
+    border-block-end: 1px solid #d7e0e5;
+  }
+
+  [data-standalone-header] nav, [data-lab-lesson] {
+    width: min(100% - 2rem, 47rem);
+    margin-inline: auto;
+  }
+
+  [data-standalone-header] nav { padding-block: 1rem; }
+  [data-standalone-header] a { color: #135a61; font-weight: 700; text-underline-offset: .2em; }
+  [data-lab-lesson] { padding-block: clamp(1.5rem, 5vw, 3rem); line-height: 1.7; }
+  .navbar-custom ~ [data-lab-lesson] { margin-block-start: var(--navbar-height); }
+  [data-lab-lesson] :is(h1, h2) { line-height: 1.25; }
+  [data-lab-lesson] h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 1.25rem; }
+  [data-lab-lesson] h2 { font-size: 1.4rem; margin-block-start: 1.75rem; }
+  [data-lab-lesson] :focus-visible { outline: 3px solid var(--link-col, #125a95); outline-offset: 3px; }
+</style>

@@ -181,6 +181,7 @@ navbar-links:
 
 
   תרגול ובגרויות:
+    - מעבדת חיפוש בינארי: "/labs/"
     - אחוזים לחטיבת ביניים: "/interactive/percentages-middle-school"
     - אינטראקטיבי מעורב: "/interactive/02questionnairePolymCore"
     - ממוקד בגרות 2022/17: "/interactive/02questionnaire2022q17"
@@ -694,6 +695,7 @@ exclude:
   - .agents/
   - gems/
   - mdx/
+  - astro/
   - android/hex/
   - CHANGELOG.md
   - CNAME
