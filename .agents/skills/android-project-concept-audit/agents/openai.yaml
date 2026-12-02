@@ -1,4 +1,4 @@
 interface:
   display_name: "Android Project Evaluation"
-  short_description: "Compare Android scope, rubric gaps, and teachable code"
-  default_prompt: "Use $android-project-concept-audit to compare these Android projects against an empty baseline and identify rubric gaps, evidence limits, and manageable teaching examples."
+  short_description: "Student self-check and Android project review"
+  default_prompt: "Use $android-project-concept-audit to review this Android project against the applicable rubric. Give evidence, what still needs a demonstration, and up to three next steps. Do not edit files or assign a grade."

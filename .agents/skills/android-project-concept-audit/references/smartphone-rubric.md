@@ -1,66 +1,64 @@
 # Smartphone yearly-project rubric: versioned assessment
 
-Primary source: [Ministry smartphone 5-unit project rubric](https://meyda.education.gov.il/files/CSIT/smartphonesProject-5.pdf).
-Inspected 2026-09-14: 8 pages, heading תשפ״ו, with explicit changes for תשפ״ז.
-Re-fetch the official file for each new assessment year; this reference is a reading guide,
-not a substitute for a newer directive or a school-specific rubric supplied by the user.
-If browser fetching returns 403, an ordinary local HTTP download and PDF reader may work.
-Check the visual tables because Hebrew extraction can reorder columns and qualifiers.
+Primary source: [Ministry smartphone 5-unit project rubric, תשפ״ז](https://meyda.education.gov.il/files/CSIT/smartphonesProject-5.pdf).
+Verified 2026-12-02, pages 1–8. The [archived תשפ״ו rubric](https://xn--5dbqnj.xn--eebf2b.com/mivney/0minhalot/smartphonesProject-5Tashph2Tashpaz.pdf)
+is useful for historical review, not for counting current credits. Re-fetch the official
+file for each assessment year and inspect the visual tables: Hebrew PDF extraction may
+reorder qualifiers. Separate official requirements from any school-specific additions.
 
 ## Eligibility before score
 
-Pages 1–2: requirements 1–5 concern an Android app, operation at the examination, complex
-logic, an appropriate interactive graphical interface/screens, and relevant events/permissions.
-The document makes these acceptance gates. Do not adjudicate the live-operation gate from
-a static scan. A single-screen game is not automatically deficient; the wording ties screens
-and permissions to the application's needs. Do not recommend unnecessary dangerous
-permissions merely to fill a row.
+The current checklist, p. 2, lists four basic gates: a working Android app, substantial
+logic, a suitable interactive interface, and relevant events and runtime permissions.
+The introductory p. 1 still refers to gates 1–5; the specific §5 note, p. 3, says AI can
+substitute for a §6 topic now and becomes mandatory in תשפ״ח. Do not infer a current
+AI requirement from the introduction. If an eligibility decision depends on the
+inconsistent numbering, flag it for examiner confirmation. Static review does not
+establish live operation, and screens or permissions should serve the application.
 
-Pages 3–4 define the additional five-unit gates:
+| Item | תשפ״ז, 5 units |
+|:---|:---|
+| §5 / §6 | Two qualifying topics minimum. A qualifying §5 AI route can substitute for one §6 topic. |
+| §7 | Actual database read and write. A remote database with read/write and synchronous updates also counts as two §10 topics. |
+| §8 option A | At least three §9 topics. |
+| §8 option B | At least two §9 topics and two §10 topics. The note requiring four §10 topics is for תשפ״ח. |
 
-| Item | Through תשפ״ו | From תשפ״ז in this published file |
-|:---|:---|:---|
-| §6 | At least one qualifying listed topic | At least two qualifying listed topics |
-| §7 | Real database read **and** write | Same requirement |
-| §8 route A | At least two §9 topics | At least three §9 topics |
-| §8 route B | At least one §9 topic plus two §10 topics | At least two §9 topics plus two §10 topics |
-| AI requirement, p.2 | Attribute borrowed/AI-generated code | Additionally AI as described in §6 or §9 |
+§5 offers four distinct routes; record the route and its runnable evidence:
 
-§7 explicitly excludes SharedPreferences, text files and XML/JSON from database credit.
-AtomicFile persistence remains file persistence even if reliable, versioned and extensively
-tested. Firebase Authentication or Messaging alone does not establish database use.
+1. **LLM API:** defined structured output, parsing, and a consumer in app logic or storage;
+   displaying the raw text is not enough.
+2. **Pre-trained model:** structured analysis results actually used by app logic, not just
+   a model invocation or sample preview.
+3. **Runtime AI agent:** natural-language input drives a call to a real app function or
+   internal logic; a conversational response alone does not demonstrate this.
+4. **Custom-trained model:** data preparation code, training, export, and integrated
+   inference. A pre-trained import without the pipeline is not route 4.
 
-§6 includes meaningful WorkManager/job scheduling, non-media API data use, a substantial
-Android Service, complex relational database work, Thread/Handler, object events, DataBinding,
-RecyclerView, ViewPager with Fragments, comprehensive MVVM, and GenAI API/agent integration.
-View Binding is **not** DataBinding. A class merely named `Service` or a lone ViewModel is
-insufficient. Inspect actual usage and student depth rather than library declarations.
+§6 includes WorkManager / job scheduling, RecyclerView, non-media API data use, a
+substantial Service, complex relational DB use, authoring a ContentProvider, and other
+listed topics. Check platform qualifiers in the published list rather than carrying
+forward the older Android/MAUI entries. Plain Android View Binding is not a listed
+standalone Android topic. The §6 API-data item and ViewPager combination still appear
+this year; their transfer and removal notes refer to תשפ״ח. Standalone custom animation
+from the old list is absent. Do not carry forward the archived equivalence for multiple
+§6 topics.
 
-§6 also contains transitional entries: AlarmManager+Notification moves to §9 in תשפ״ז;
-ActivityResultContract and ContentProvider usage move to §10; custom animation without an
-animation class is removed from §6. Writing a ContentProvider is separately listed: avoid
-assuming the usage/authoring distinction or duplicate entries give multiple credits.
+§7 excludes SharedPreferences, text files, and XML/JSON from database credit, including
+file-based persistence implemented with AtomicFile. Firebase Authentication or Messaging
+alone does not establish data read/write. If claiming the remote DB equivalence, show
+the update behavior rather than just a dependency or configuration.
 
-§9 includes custom graphical View/SurfaceView, Fragments, maps/location, connectivity,
-server API development, a substantial algorithmic engine, a trained ML model, and other
-listed technologies. Its multiplayer definition for תשפ״ז requires simultaneous cross-user
-effects or shared-resource conflict management. A login or chat-looking screen is not proof.
-Speech recognition may support the new-technology option; evaluate actual use and the
-examiner's mapping. It does not itself demonstrate training a model.
+§9 includes SurfaceView, AlarmManager plus notifications (§9.2), graphical View,
+maps/location, connectivity, server API development, and other listed technologies.
+A substantial deterministic solver may fit §9.10, but is not custom model training
+(§5 route 4). The multiplayer item (§9.12) requires real-time cross-user effects or
+shared-resource conflict handling, not just sign-in or a shared screen.
 
-§10 includes preferences, messaging/receivers, camera/gallery, microphone, GPS, countdown,
-speech, sensors, calendar filtering and the applicable transferred entries. Multiple API
-calls implementing the same topic are one topic. Do not invent credits for a library name.
-
-The PDF gives conditional §10 equivalences for multiple §6 topics and for remote database
-read/write with synchronization. Record any reliance on those notes explicitly. Do not
-silently count the same implementation repeatedly across alternatives, or resolve ambiguous
-overlaps in the student's favor or against them without examiner interpretation.
-
-For this file, a sophisticated deterministic solver fits the **human-designed algorithm**
-option (§9.11); it is not the trained ML option (§9.12). Generating source code with an AI
-assistant is also different from implementing the AI functionality described in §6/§9.
-Report that distinction when applying the תשפ״ז AI requirement.
+§10 includes ActivityResultContract (§10.7), sensors (§10.11), and **using** a
+ContentProvider (§10.13). **Writing** a provider that supplies data or a service to
+other apps and is declared in the manifest is §6.6. Do not award both credits merely
+because the same class is present, or count multiple calls to one API as multiple topics.
+Record any reliance on equivalences and flag ambiguous overlaps for examiner review.
 
 ## Evidence worksheet
 
@@ -69,11 +67,11 @@ For each project, record:
 | Field | Required content |
 |:---|:---|
 | Rubric/year | Source URL, access date, applicable year and local amendments |
-| §1–5 | Relevant source, runtime and interaction evidence; unresolved gates |
-| §6 | Distinct reviewed topics, meaningful role, student explanation still needed |
+| §1–4 | Relevant source, runtime and interaction evidence; unresolved gates |
+| §5–6 | Topic IDs, meaningful implementation, and any qualifying §5 route used as a substitution |
 | §7 | Read path, write path, database type, actual data flow; not just imports |
 | §8–10 | Proposed route with individual topic IDs and justified equivalences |
-| AI | Product AI requirement separately from attribution of development assistance |
+| AI attribution | Attribute borrowed or generated code separately from any optional AI functionality in the app |
 | §11–17 | Complexity, OOP, menus/dialogs, style, structures, relevance, cohort originality |
 | Dossier | Provided / partial / not supplied; inspect against pp.6–7 separately |
 | Demonstration | What built, what ran, what was actually observed, and environment limits |
@@ -83,10 +81,10 @@ Use source-supported / partial / not detected / externally dependent / unverifie
 negative keyword scan is not proof of absence. Do not automatically output a numeric grade
 or “disqualified”: eligibility and grading require evidence unavailable in source alone.
 
-Pages 6–7 grade the dossier separately. Page 8 grades project presentation, functioning,
+Pages 6–7 grade the dossier separately and state that it is 20% of the overall grade. Page 8 grades project presentation, functioning,
 database use, §6 topics, code mastery, theory and extensions. Code mastery is 25% and theory
 15%; a source scanner cannot award those. The report should not conflate the dossier and
-project scoring tables, invent a combined weighting, or award bonus points beyond the
+project scoring tables, invent an undocumented weighting, or award bonus points beyond the
 100-point cap. Sophistication may warrant bonus consideration; it does not waive missing
 mandatory requirements. Originality must be judged against an actual cohort and attribution,
 not against an assumed “student style”.

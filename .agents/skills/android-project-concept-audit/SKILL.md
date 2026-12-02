@@ -1,6 +1,6 @@
 ---
 name: android-project-concept-audit
-description: Audit Android projects for teaching concepts, compare size and complexity against an empty baseline, and assess evidence and gaps against the Israeli yearly-project rubric (מחוון). Use for student-project evaluation or extracting manageable teaching examples; static results do not establish runtime completeness or AI authorship.
+description: Audit Android projects for teaching concepts, compare size and complexity against an empty baseline, and assess evidence and gaps against the Israeli yearly-project rubric (מחוון). Use for student self-checks, teacher project reviews, or extracting manageable teaching examples; static results do not establish runtime completeness or AI authorship.
 ---
 
 # Android Project Concept Audit
@@ -10,6 +10,15 @@ Reuse the concept scanner for inventory; use the comparison layer below for mult
 projects, baseline line counts, rubric gaps, and teaching recommendations. Keep private
 assessment reports outside public lesson/site folders. Do not copy private project
 source or student data into this skill.
+
+## בדיקה עצמית לתלמיד: פרויקט אחד, ללא שינוי קבצים
+
+זהו המצב המועדף כשמבקשים בדיקת מצב של הפרויקט הפתוח או משוב לתלמיד. נדרש רק
+שורש פרויקט Android אחד, לא פרויקט בסיס להשוואה. קראו את
+[תהליך הבדיקה ותבנית המשוב](references/student-self-check.md) ואת
+[מפת מחוון תשפ״ז](references/smartphone-rubric.md). הוראות ההורדה וההפעלה נמצאות
+ב[מעבדה 18](https://xn--5dbqnj.xn--eebf2b.com/android/topics/18-project-evidence/#android-project-self-check).
+הסורק הוא כלי עזר, לא תנאי. מסרו את המשוב בצ׳אט בעברית, בלי ציון.
 
 ## Select the scope
 

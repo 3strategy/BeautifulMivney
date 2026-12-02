@@ -10,6 +10,8 @@ param(
     [ValidateSet('Markdown', 'Table', 'Json')]
     [string]$OutputFormat = 'Markdown',
 
+    [switch]$StudentSourceOnly,
+
     [switch]$PassThru
 )
 
@@ -93,6 +95,14 @@ foreach ($file in $candidates) {
     }
     if ($allowedExtensions -notcontains $file.Extension.ToLowerInvariant()) {
         continue
+    }
+
+    if ($StudentSourceOnly) {
+        # Review shipping code and UI/manifest XML, not local configuration or tests.
+        if (($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            ($relative -notmatch '(^|[\\/])src[\\/]main[\\/](?:(?:java|kotlin)[\\/].+\.(?:java|kt)|AndroidManifest\.xml|res[\\/]layout(?:-[^\\/]+)?[\\/][^\\/]+\.xml)$')) {
+            continue
+        }
     }
 
     try {
