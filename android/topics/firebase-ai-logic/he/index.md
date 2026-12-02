@@ -10,7 +10,7 @@ full-width: true
 tags: [Android, Java, Firebase, AI, callbacks]
 ---
 
-[חובה קודם: 1 — הכנת הפרויקט](setup/) · [English]({{ '/android/topics/firebase-ai-logic/' | relative_url }}?lang=en)
+[חובה קודם: 1 — הכנת הפרויקט](setup/) · [English]({{ '/android/topics/firebase-ai-logic/' | relative_url }}?lang=en) · <a href="blocking/" data-sequence-nav="next">הבא — 3: מקפיאים את המסך</a>
 
 לתרגול שליחת בקשת HTTP וקריאת JSON, ראו את [מדריך Gemini Interactions API]({{ '/android/unsorted/LLM-using-google-interactions-api/' | relative_url }}?lang=he).
 

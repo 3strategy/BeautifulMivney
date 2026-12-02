@@ -18,7 +18,7 @@ tags: [Android, Java, topics]
 
 ## בקשת LLM קטנה עם Firebase AI Logic
 
-מתחילים ב[חלק 1 — הכנת הפרויקט]({{ '/android/topics/firebase-ai-logic/he/setup/' | relative_url }}): יצירה או פתיחה של פרויקט Android, תבנית ZIP עם View Binding והסבר ההסבה המשותף, פרויקט Firebase אישי במסלול Spark, קובץ ההגדרות, תוסף ותלויות Gradle ואתחול המודל. רק אחרי סנכרון ובנייה מוצלחים ממשיכים ל[חלק 2 — כפתור אחד ותשובה אחת]({{ '/android/topics/firebase-ai-logic/he/' | relative_url }}), שמלמד Java,‏ future ו־callbacks ורושם את טוקן App Check בלחיצה הראשונה. גם באנגלית: [1 — Setup]({{ '/android/topics/firebase-ai-logic/setup/' | relative_url }}?lang=en), [2 — Request]({{ '/android/topics/firebase-ai-logic/' | relative_url }}?lang=en).
+מתחילים ב[חלק 1 — הכנת הפרויקט]({{ '/android/topics/firebase-ai-logic/he/setup/' | relative_url }}): יצירה או פתיחה של פרויקט Android, תבנית ZIP עם View Binding והסבר ההסבה המשותף, פרויקט Firebase אישי במסלול Spark, קובץ ההגדרות, תוסף ותלויות Gradle ואתחול המודל. רק אחרי סנכרון ובנייה מוצלחים ממשיכים ל[חלק 2 — כפתור אחד ותשובה אחת]({{ '/android/topics/firebase-ai-logic/he/' | relative_url }}), שמלמד Java,‏ future ו־callbacks ורושם את טוקן App Check בלחיצה הראשונה. ב[חלק 3 — מקפיאים את המסך]({{ '/android/topics/firebase-ai-logic/he/blocking/' | relative_url }}) מחכים לתשובה על ה־UI thread ורואים איך המסך קופא. גם באנגלית: [1 — Setup]({{ '/android/topics/firebase-ai-logic/setup/' | relative_url }}?lang=en), [2 — Request]({{ '/android/topics/firebase-ai-logic/' | relative_url }}?lang=en), [3 — Freeze the UI]({{ '/android/topics/firebase-ai-logic/blocking/' | relative_url }}?lang=en).
 
 ## איך לומדים מהקוד, לא רק מעתיקים אותו?
 

@@ -16,7 +16,7 @@ main {
 }
 </style>
 
-[Required first: 1 — project setup](setup/) · [עברית]({{ '/android/topics/firebase-ai-logic/he/' | relative_url }}?lang=he)
+[Required first: 1 — project setup](setup/) · [עברית]({{ '/android/topics/firebase-ai-logic/he/' | relative_url }}?lang=he) · <a href="blocking/" data-sequence-nav="next">Next — 3: freeze the UI</a>
 
 To practice sending an HTTP request and parsing JSON, see the [Gemini Interactions API lesson (Hebrew)]({{ '/android/unsorted/LLM-using-google-interactions-api/' | relative_url }}?lang=he).
 
