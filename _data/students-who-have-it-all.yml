@@ -1,9 +1,9 @@
 en:
   eyebrow: "AGENTIC-ERA CS TEACHING"
   wish_title: "The wish"
-  wish: "Every corner at 100%, all at once: 400% in total."
+  wish: "Every corner at 100%, all at once: 500% in total."
   reality_title: "The reality"
-  reality: "One point, fixed hours. A step toward one corner is a step away from the other three."
+  reality: "One point, fixed hours. More time for one goal leaves less for the other four combined."
   trades:
     - title: "Agents vs. fundamentals"
       text: "Agents write the code, so students hand-practice less of it."
@@ -16,13 +16,14 @@ en:
     - "System architecture"
     - "Industry projects (80× larger)"
     - "Theory & curriculum"
-  total: "Σ of the four weights = 100%"
+    - "Own your code. Explain every line?"
+  total: "Five weights add up to 100%"
 he:
   eyebrow: "הוראת מדעי המחשב בעידן הסוכנים"
   wish_title: "השאיפה"
-  wish: "כל קודקוד ב־100% בו־זמנית: 400% בסך הכול."
+  wish: "כל קודקוד ב־100% בו־זמנית: 500% בסך הכול."
   reality_title: "המציאות"
-  reality: "נקודה אחת ומספר שעות קבוע. כל צעד לעבר קודקוד אחד מרחיק אותנו משלושת הקודקודים האחרים."
+  reality: "נקודה אחת ומספר שעות קבוע. ככל שנקדיש יותר זמן למטרה אחת, יישאר פחות זמן לארבע האחרות יחד."
   trades:
     - title: "סוכנים מול יסודות"
       text: "כשהסוכנים כותבים את הקוד, התלמידים מתרגלים פחות כתיבת קוד בעצמם."
@@ -35,4 +36,5 @@ he:
     - "ארכיטקטורת מערכת"
     - "פרויקטים מהתעשייה (גדולים פי 80)"
     - "תאוריה ותוכנית לימודים"
-  total: "סכום ארבעת המשקלים = 100%"
+    - "קחו אחריות על הקוד שלכם. להסביר כל שורה?"
+  total: "סכום חמשת המשקלים = 100%"
