@@ -16,9 +16,10 @@ class AstroLessons < Jekyll::Generator
       page = Jekyll::PageWithoutAFile.new(site, site.source, directory, file.name)
       page.data.merge!(
         "layout" => "base",
-        "title" => lesson.at_css("h1")&.text || document.title,
+        "title" => lesson["data-title"] || lesson.at_css("h1")&.text || document.title,
         "share-description" => document.at_css('meta[name="description"]')&.[]("content"),
         "lang" => document.at_css("html")["lang"],
+        "direction" => document.at_css("html")["dir"],
         "canonical_url" => document.at_css('link[rel="canonical"]')&.[]("href"),
         "menu_set" => lesson["data-menu-set"],
         "nav-short" => true,

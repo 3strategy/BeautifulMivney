@@ -1049,6 +1049,7 @@ pre .lineno { color: #666666 !important; }
 /* CSharp Code formatting */
 pre code span.nc { color: var(--code-ncls-col) !important; }
 pre code span.nf { color: var(--code-met-col) !important; }
+pre code span.nn,
 pre code span.n { color: var(--code-vars-col) !important; }
 pre code span.kt { color: var(--code-types-col) !important; }
 pre code span.m { color: var(--code-numbers-col) !important; }

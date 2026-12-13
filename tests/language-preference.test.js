@@ -8,7 +8,7 @@ const script = fs.readFileSync(path.join(__dirname, '../assets/js/language-prefe
 const all = { he: '/lesson/', en: '/en/lesson/', ru: '/ru/lesson/' };
 
 function load({ preference = null, url = 'https://example.test/lesson/',
-  versions = all, language = 'he', blocked = false, frames = [] } = {}) {
+  versions = all, language = 'he', blocked = false, frames = [], links = [] } = {}) {
   const events = {};
   const redirects = [];
   const replacements = [];
@@ -21,25 +21,37 @@ function load({ preference = null, url = 'https://example.test/lesson/',
     'lesson-language-preference': selector,
     'lesson-language-fallback': note
   };
+  const browserLocation = { href: url, replace: next => redirects.push(next) };
+  const players = frames.map((frame, index) => ({
+    querySelector: tag => tag === 'iframe' ? frame : links[index]
+  }));
   vm.runInNewContext(script, {
     URL,
     window: {
       history: { replaceState: (_, title, href) => replacements.push(href) },
-      location: { href: url, replace: next => redirects.push(next) },
+      location: browserLocation,
       localStorage: {
         getItem: key => { if (blocked) throw new Error('blocked'); return storage.get(key); },
         setItem: (key, value) => { if (blocked) throw new Error('blocked'); storage.set(key, value); }
       }
     },
     document: {
-      querySelectorAll: query => query === '.lesson-player iframe' ? frames : [],
+      querySelectorAll: query => query === '.lesson-player' ? players : [],
       getElementById: id => elements[id],
       addEventListener: (event, handler) => { events[event] = handler; }
     }
   });
   events.DOMContentLoaded();
-  return { redirects, replacements, storage, selector, item, note };
+  return { redirects, replacements, storage, selector, item, note, browserLocation };
 }
+
+test('changing language never restores a cleared review fragment', () => {
+  const result = load({ url: 'https://example.test/lesson/?lang=he&menu=taba#review=example' });
+  result.browserLocation.href = 'https://example.test/lesson/?lang=he&menu=taba';
+  result.selector.value = 'en';
+  result.selector.change();
+  assert.deepEqual(result.redirects, ['https://example.test/en/lesson/?menu=taba']);
+});
 
 test('Russian selects Russian, then English, then Hebrew', () => {
   for (const [versions, expected] of [[all, '/ru/lesson/'],
@@ -110,12 +122,15 @@ test('baseurl in generated version paths survives routing', () => {
 
 test('an untranslated lesson still plays the preferred narration without redirecting', () => {
   const frame = { src: 'https://player.test/play/mivney/binnode/?lang=he&t=24' };
-  const result = load({ preference: 'ru', versions: {}, frames: [frame] });
+  const link = { href: frame.src };
+  const result = load({ preference: 'ru', versions: {}, frames: [frame], links: [link] });
   assert.equal(frame.src, 'https://player.test/play/mivney/binnode/?lang=ru&t=24');
+  assert.equal(link.href, frame.src);
   assert.deepEqual(result.redirects, []);
   result.selector.value = 'en';
   result.selector.change();
   assert.equal(frame.src, 'https://player.test/play/mivney/binnode/?lang=en&t=24');
+  assert.equal(link.href, frame.src);
   assert.equal(result.storage.get('lesson-language-preference'), 'en');
 });
 
