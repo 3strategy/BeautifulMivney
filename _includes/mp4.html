@@ -1,6 +1,11 @@
 <video
   controls
+  {% if include.poster %}
+  poster="{{ '/assets/video/' | append: include.poster | relative_url | escape }}"
+  preload="none"
+  {% else %}
   preload="metadata"
+  {% endif %}
   playsinline
   style="width:100%; max-width:100%; border-radius:12px; background:#000;"
 >

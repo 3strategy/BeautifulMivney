@@ -12,6 +12,11 @@
 # Name of website
 title: מבני נתונים עם גיא
 
+# Enable each interactive player only after the approved narration is live.
+lesson_player:
+  base_url: "https://lessonstudio-3strategy.onrender.com"
+  published: []
+
 # Your name to show in the footer
 author: גיא סידס
 
