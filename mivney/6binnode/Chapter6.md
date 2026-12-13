@@ -10,8 +10,11 @@ lang: he
 [הקודם — מחסנית]({{ '/mivney/4stack/Chapter4/' | relative_url }}){: data-sequence-nav="prev"} · [הבא — שאלות בגרות לפי נושא]({{ '/bagruyot/' | relative_url }}){: data-sequence-nav="next"}
 
 {: .box-note}
-עץ בינארי הוא מבנה נתונים היררכי שבו לכל צומת יש לכל היותר שני ילדים: ילד שמאלי וילד ימני. בפרק זה נכיר את המחלקה `<BinNode<T`, נבין כיצד מייצגים עץ בינארי ונלמד פעולות בסיסיות כמו טרוורסות, הוספה וחיפוש.
+בחוליה מסוג `Node<T>` עקבנו אחרי קישור אחד. בצומת מסוג `BinNode<T>` יש שני קישורים, אחד לשמאל ואחד לימין. כל קישור מפנה לשורש של תת־עץ או מכיל `null`. ניעזר במה שלמדנו על `Queue<T>` ועל `Stack<T>` כדי להבין את סדר הביקור בצמתים ואת סדר החזרה מהקריאות הרקורסיביות.
 
+**שאלה לצפייה** · בתור פוגשים את 5 לפני 9. מדוע בספירה הרקורסיבית מגיעים קודם ל־9? עקבו אחרי הערך שנשמר בקריאה של 8 בזמן שהפעולה עוברת לתת־העץ הימני.
+
+{% include lesson-player.html id="mivney/binnode" lang=page.lang %}
 
 [הקובץ Unit4.dll זמין להורדה כאן](/assets/Unit4.dll)
 
@@ -33,7 +36,7 @@ lang: he
 אם לצומת אין ילד שמאלי או ימני אז המצביע המתאים הוא `null`. בראש העץ נמצא צומת השורש (root), וכל צומת יכול להוות שורש של תת‑עץ.
 
 
-### מימוש מחלקת `<BinNode<T`
+### מימוש מחלקת `BinNode<T>`
 
 
 <details markdown="1">
@@ -61,7 +64,6 @@ public class BinNode<T>
 **המימוש הרשמי שבו נשתמש** הוא זה:
 <details markdown="1">
 <summary>מימוש רשמי</summary>
-אבל 
 
 ```csharp
 public class BinNode<T>
@@ -134,7 +136,73 @@ public class BinNode<T>
 ```
 </details>
 
-ניתן לייצר עץ בינארי על ידי יצירת צמתים וחיבורם לילדי שמאל וימין. היעדר ילד מסומן בערך `null`, ונקרא **עלה**
+בבנאי המקבל שלושה פרמטרים מעבירים תחילה את הילד השמאלי, אחריו את ערך הצומת ולבסוף את הילד הימני. כשילד חסר, הקישור המתאים הוא `null`. צומת ששני הקישורים שלו ריקים נקרא **עלה**.
+
+### רקורסיה בעץ בינארי · מה חוזר מכל קריאה?
+
+`Count` מקבלת שורש ומחזירה את מספר הצמתים בתת־העץ שלו. לפני שמפעילים פעולה על הצומת בודקים אם הגענו לעץ ריק. בכל ירידה נשארים פחות צמתים, ולכן בסופו של דבר מגיעים לתנאי העצירה.
+
+```csharp
+static int Count(BinNode<int> t)
+{
+    if (t == null) return 0;
+    int left = Count(t.GetLeft());
+    int right = Count(t.GetRight());
+    return 1 + left + right;
+}
+```
+
+<details markdown="1"><summary>מעקב ידני אחרי ארבעת הצמתים בסרטון</summary>
+
+```csharp
+var nine = new BinNode<int>(9);
+var five = new BinNode<int>(5);
+var three = new BinNode<int>(nine, 3, null);
+var root = new BinNode<int>(three, 8, five);
+Console.WriteLine(Count(root));
+```
+
+התור מוציא צמתים לפי סדר הכניסה, רמה אחרי רמה. בקריאות הרקורסיביות מחסנית הקריאות שומרת לכל קריאה את המשתנים המקומיים שלה ואת המקום שבו תמשיך. הקריאה של 8 ממתינה עד שכל הצד השמאלי יסיים, כולל 9. רק אז היא פונה ל־5.
+
+| סדר החזרה מהצמתים | `left` | `right` | `1 + left + right` |
+|---:|:---:|:---:|:---:|
+| 9 | 0 | 0 | 1 |
+| 3 | 1 | 0 | 2 |
+| 5 | 0 | 0 | 1 |
+| 8 | 2 | 1 | 4 |
+
+חמש קריאות נוספות קיבלו `null` והחזירו 0. לכן היו תשע קריאות בסך הכול. בקריאה של 8 הערך של `left` נשאר 2 גם בזמן שהקריאה של 5 קיבלה 0 משמאל.
+
+</details>
+
+<details markdown="1"><summary>תרגול · מה יחזירו שלוש הפעולות אם נשאיר רק את השורש 8?</summary>
+
+`Count` תחזיר 1, `Sum` תחזיר 8 ו־`IsFull` תחזיר `true`. השורש הוא עלה, וכל אחת משלוש הפעולות תגיע פעמיים ל־`null`. כעת נסו להסביר מדוע בעץ המקורי `IsFull` לא מגיעה לצומת 5.
+
+```csharp
+static int Sum(BinNode<int> t)
+{
+    if (t == null) return 0;
+    int left = Sum(t.GetLeft());
+    int right = Sum(t.GetRight());
+    return t.GetValue() + left + right;
+}
+
+static bool IsFull(BinNode<int> t)
+{
+    if (t == null) return true;
+    if (t.HasLeft() != t.HasRight())
+        return false;
+    return IsFull(t.GetLeft())
+        && IsFull(t.GetRight());
+}
+```
+
+בעץ המקורי סכום הערכים הוא `8 + 12 + 5 = 25`. לצומת 3 יש ילד אחד, ולכן הבדיקה משמאל מחזירה `false`. האופרטור `&&` מאפשר לסיים את הבדיקה בשורש בלי להפעיל את הקריאה מימין.
+
+</details>
+
+להשוואה בין עץ מלא, עץ כמעט מושלם ועץ מושלם ראו [סוגי עצים בינאריים]({{ '/mivney/6binnode/binary_tree_full_complete_perfect/' | relative_url }}).
 
 ### טרוורסות בסיסיות
 

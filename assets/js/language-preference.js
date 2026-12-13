@@ -16,6 +16,16 @@
     return (fallbacks[language] || []).find(candidate => versions[candidate]);
   }
 
+  // A translated film can be available even when the written lesson has one version.
+  function setPlayerLanguage(frames, language) {
+    frames.forEach(function (frame) {
+      const url = new URL(frame.src);
+      if (url.searchParams.get('lang') === language) return;
+      url.searchParams.set('lang', language);
+      frame.src = url.href;
+    });
+  }
+
   function navigate(language, manual) {
     const targetLanguage = resolve(language);
     if (!targetLanguage) return;
@@ -36,13 +46,22 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     const selector = document.getElementById('lesson-language-preference');
+    const frames = document.querySelectorAll('.lesson-player iframe');
+    if (frames.length) setPlayerLanguage(frames, explicit || preference || data.language);
     if (selector) {
       selector.closest('li').hidden = false;
-      selector.value = preference || data.language;
+      selector.value = (frames.length && explicit) || preference || data.language;
       selector.addEventListener('change', function () {
         preference = selector.value;
         // Store even on untranslated pages so later lessons can use the choice.
         try { window.localStorage.setItem(key, preference); } catch (_) { /* URL fallback below. */ }
+        if (frames.length) {
+          setPlayerLanguage(frames, preference);
+          if (!resolve(preference) && location.searchParams.has('lang')) {
+            location.searchParams.delete('lang');
+            window.history.replaceState(window.history.state, '', location.href);
+          }
+        }
         navigate(preference, true);
         showFallback();
       });

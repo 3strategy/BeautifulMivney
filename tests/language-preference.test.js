@@ -8,9 +8,10 @@ const script = fs.readFileSync(path.join(__dirname, '../assets/js/language-prefe
 const all = { he: '/lesson/', en: '/en/lesson/', ru: '/ru/lesson/' };
 
 function load({ preference = null, url = 'https://example.test/lesson/',
-  versions = all, language = 'he', blocked = false } = {}) {
+  versions = all, language = 'he', blocked = false, frames = [] } = {}) {
   const events = {};
   const redirects = [];
+  const replacements = [];
   const storage = new Map(preference ? [['lesson-language-preference', preference]] : []);
   const item = { hidden: true };
   const selector = { closest: () => item, addEventListener: (event, handler) => { selector[event] = handler; } };
@@ -23,6 +24,7 @@ function load({ preference = null, url = 'https://example.test/lesson/',
   vm.runInNewContext(script, {
     URL,
     window: {
+      history: { replaceState: (_, title, href) => replacements.push(href) },
       location: { href: url, replace: next => redirects.push(next) },
       localStorage: {
         getItem: key => { if (blocked) throw new Error('blocked'); return storage.get(key); },
@@ -30,12 +32,13 @@ function load({ preference = null, url = 'https://example.test/lesson/',
       }
     },
     document: {
+      querySelectorAll: query => query === '.lesson-player iframe' ? frames : [],
       getElementById: id => elements[id],
       addEventListener: (event, handler) => { events[event] = handler; }
     }
   });
   events.DOMContentLoaded();
-  return { redirects, storage, selector, item, note };
+  return { redirects, replacements, storage, selector, item, note };
 }
 
 test('Russian selects Russian, then English, then Hebrew', () => {
@@ -103,4 +106,28 @@ test('blocked storage still permits explicit links and a selector URL override',
 test('baseurl in generated version paths survives routing', () => {
   assert.deepEqual(load({ preference: 'ru', versions: { he: '/school/lesson/', ru: '/school/ru/lesson/' },
     url: 'https://example.test/school/lesson/' }).redirects, ['https://example.test/school/ru/lesson/']);
+});
+
+test('an untranslated lesson still plays the preferred narration without redirecting', () => {
+  const frame = { src: 'https://player.test/play/mivney/binnode/?lang=he&t=24' };
+  const result = load({ preference: 'ru', versions: {}, frames: [frame] });
+  assert.equal(frame.src, 'https://player.test/play/mivney/binnode/?lang=ru&t=24');
+  assert.deepEqual(result.redirects, []);
+  result.selector.value = 'en';
+  result.selector.change();
+  assert.equal(frame.src, 'https://player.test/play/mivney/binnode/?lang=en&t=24');
+  assert.equal(result.storage.get('lesson-language-preference'), 'en');
+});
+
+test('a film override lasts one visit and manual selection preserves other URL parameters', () => {
+  const frame = { src: 'https://player.test/play/mivney/binnode/?lang=he' };
+  const result = load({ preference: 'en', versions: {}, frames: [frame],
+    url: 'https://example.test/lesson/?lang=ru&exercise=2#start' });
+  assert.equal(result.selector.value, 'ru');
+  assert.equal(frame.src, 'https://player.test/play/mivney/binnode/?lang=ru');
+  assert.equal(result.storage.get('lesson-language-preference'), 'en');
+  result.selector.value = 'he';
+  result.selector.change();
+  assert.deepEqual(result.replacements, ['https://example.test/lesson/?exercise=2#start']);
+  assert.equal(frame.src, 'https://player.test/play/mivney/binnode/?lang=he');
 });
