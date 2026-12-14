@@ -1,19 +1,10 @@
 {%- assign player = site.lesson_player -%}
 {%- assign language = include.lang | default: page.lang | default: 'he' -%}
 {%- if player.base_url and player.published contains include.id -%}
-  {%- case language -%}
-    {%- when 'en' -%}
-      {%- assign player_link = 'Open the animation in a new tab' -%}
-    {%- when 'ru' -%}
-      {%- assign player_link = 'Открыть анимацию в новой вкладке' -%}
-    {%- else -%}
-      {%- assign player_link = 'פתיחת ההנפשה בלשונית חדשה' -%}
-  {%- endcase -%}
   {%- capture player_url -%}{{ player.base_url }}/play/{{ include.id }}/?lang={{ language | url_encode }}{%- endcapture -%}
 <div class="lesson-player" data-swipe-ignore>
   <iframe src="{{ player_url | escape }}" title="{{ page.title | escape }}"
     loading="lazy" allow="fullscreen" allowfullscreen
     style="display:block; width:100%; aspect-ratio:16/10; min-height:clamp(29rem,85vw,33rem); border:0; border-radius:1rem;"></iframe>
-  <a href="{{ player_url | escape }}" target="_blank" rel="noopener">{{ player_link }}</a>
 </div>
 {%- endif -%}
