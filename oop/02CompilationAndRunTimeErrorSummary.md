@@ -18,7 +18,7 @@ lang: he
 
 הנגן יעצור ארבע פעמים. בכל עצירה כתבו את התחזית שלכם ורק אז לחצו על **הצגת התשובה**.
 
-{% include lesson-player.html id="mivney/type-tester" lang=page.lang %}
+{% include lesson-player.html id="mivney/type-tester" lang=page.lang cinematic=true %}
 
 [לתרגול עם אותן מחלקות בשאלה 17 מבגרות קיץ 2021]({{ '/interactive/02questionnaire2021.6q17/' | relative_url }})
 

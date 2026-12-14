@@ -2,9 +2,14 @@
 {%- assign language = include.lang | default: page.lang | default: 'he' -%}
 {%- if player.base_url and player.published contains include.id -%}
   {%- capture player_url -%}{{ player.base_url }}/play/{{ include.id }}/?lang={{ language | url_encode }}{%- endcapture -%}
-<div class="lesson-player" data-swipe-ignore>
+  {%- assign frame_height = 'clamp(29rem,85vw,33rem)' -%}
+  {%- if include.cinematic -%}
+    {%- comment -%}16:9 scene plus captions, prediction button and wrapping controls.{%- endcomment -%}
+    {%- assign frame_height = 'max(35rem, 56.25cqw + 19rem)' -%}
+  {%- endif -%}
+<div class="lesson-player" data-swipe-ignore{% if include.cinematic %} style="container-type:inline-size"{% endif %}>
   <iframe src="{{ player_url | escape }}" title="{{ page.title | escape }}"
     loading="lazy" allow="fullscreen" allowfullscreen
-    style="display:block; width:100%; aspect-ratio:16/10; min-height:clamp(29rem,85vw,33rem); border:0; border-radius:1rem;"></iframe>
+    style="display:block; width:100%; aspect-ratio:16/10; min-height:{{ frame_height }}; border:0; border-radius:1rem;"></iframe>
 </div>
 {%- endif -%}
