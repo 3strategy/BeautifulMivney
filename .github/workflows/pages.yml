@@ -16,6 +16,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      manifest: ${{ steps.check.outputs.manifest }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -51,7 +53,12 @@ jobs:
         run: |
           bundle install --without development
           bundle exec jekyll build --trace --baseurl "${{ steps.pages.outputs.base_path }}"
-          grep -q 'id="main-navbar"' _site/labs/index.html
+
+      - name: Validate the build and record file hashes
+        id: check
+        run: |
+          manifest=$(python3 .github/check_pages.py _site)
+          echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
@@ -59,6 +66,8 @@ jobs:
           path: _site
 
   deploy:
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -68,3 +77,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Compare live pages and assets with the uploaded build
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          MANIFEST: ${{ needs.build.outputs.manifest }}
+        run: python3 .github/check_pages.py "$PAGE_URL" "$MANIFEST"
