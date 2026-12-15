@@ -12,3 +12,7 @@ subtitle: "שיעורים ותרגול לכיתה י״א"
 7. [שאלות בגרות לפי נושא]({{ '/bagruyot/' | relative_url }})
 
 [תרגול והגשת מטלות ב־CodeClassroom](https://codeclassroom.io/) · [סיכום פעולות]({{ '/mivney/8summary/unit4-methods/' | relative_url }})
+
+## העשרה
+
+[תעסוקה, אי־שוויון ובינה מלאכותית]({{ '/mivney/employment-inequality-ai/' | relative_url }})
