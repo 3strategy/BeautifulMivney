@@ -67,6 +67,14 @@ menu_set: android
 - [05–07 — מהתראה מקומית ל־FCM ולתשתית ענן](/android/CollectCircles/05-07.student-roadmap)
 - [08–18 — ממשחק קצר לכלכלה מתמשכת, אנימציה ו־WorkManager](/android/CollectCircles/08-18.student-roadmap)
 
+### Class Netflix עם RTDB — מהמסוף לשני טלפונים
+
+[מפת מסלול RTDB](/android/rtdb/) מתחילה בפרויקט Java עם View Binding. בונים את אותה טבלת דירוגים כמו במסלול SQLite, הפעם עם עדכונים בזמן אמת.
+
+- [01 — חיבור Firebase, קריאת עץ והצגת טבלה](/android/rtdb/01.live-table)
+- [02 — עריכה ומחיקה של דירוג לפי שני מזהים](/android/rtdb/02.edit-vote)
+- [03 — הוספת תלמידים, סרטים והצבעות](/android/rtdb/03.add-vote)
+
 ### SQLite ו־Requery — מסד מקומי ושיתוף דרך Railway
 
 [מפת מסלול Requery]({{ '/android/sqlite/' | relative_url }}) מציגה את המסלול המקומי עד 04B ואת ההמשך לשיתוף בין מכשירים.
@@ -172,7 +180,8 @@ menu_set: android
 | `View Binding` במקום `findViewById` | שיעור מעשי | [שיעור ראשון — שימוש ב־binding של התבנית](/android/basics/01-score-counter/#initial-score)<br>[שיעור שני — הפעלה ב־Empty Views Activity](/android/basics/02-from-empty-to-basic-views/#view-binding)<br>[019a — מעבר הדרגתי והמרת כל הפניות ל־UI במסך Login](/android/projectSteps/019a.BindingInsteadOfFindByID#login-ui-references)<br>[019b — MainActivity: מקוד התבנית לאתחול binding עם insets](/android/projectSteps/019bBindingsForMainActivity)<br>[019c — Fragments ו־MenuActivity](/android/projectSteps/019c.BindingForFragmentsAndMenuActivity)<br>[01 — Requery בפרויקט חדש](/android/sqlite/01.requery-student)<br>[01 — פתיחת Hex](/android/hex5/01-board/)<br>[01 — פתיחת Connect4](/android/Connect4/01.connect4-board/)<br>[01 — פתיחת CollectCircles](/android/CollectCircles/01.collect-circles-drawing)<br>[01 — תשתית פרויקט topics](/android/topics/01-lifecycle-state/)
 | אירועי לחיצה ו־listeners | שיעור מעשי | [שיעור ראשון — כפתורי הוספה והפחתה](/android/basics/01-score-counter/#part-b)<br>[015b — חיבור לוח המשחק למודל](/android/projectSteps/015b.AddingTicTacToeToMainActivity)<br>[03 — הוספות למסד דרך דיאלוגים](/android/sqlite/03.requery-join-and-inserts) |
 | `AlertDialog` ו־Material Dialog | שיעור מעשי | [03 — הודעת סיום משחק](/android/CollectCircles/03.collect-circles-finish)<br>[10 — חנות Pushers](/android/CollectCircles/10.collect-circles-pusher-shop)<br>[03 — טפסי הוספה למסד](/android/sqlite/03.requery-join-and-inserts) |
-| `Spinner` ו־`ArrayAdapter` | שיעור מעשי | [021a — בחירת חדר משחק ב־RTDB](/android/projectSteps/021a.TicTacToeRTDBRooms) |
+| `TableLayout` ושורת `TableRow` עם View Binding | שיעור מעשי | [RTDB 01 — שורה לכל הצבעה](/android/rtdb/01.live-table#listener) |
+| `Spinner` ו־`ArrayAdapter` | שיעור מעשי | [RTDB 03 — בחירת שם ושמירת המזהה](/android/rtdb/03.add-vote#choices)<br>[021a — בחירת חדר משחק ב־RTDB](/android/projectSteps/021a.TicTacToeRTDBRooms) |
 | `ListView` והעברת רשימה בין מסכים | תרגול משלים | [תרגיל ToDo List](/android/amjad/Ex3.ToDoList) |
 | `RecyclerView`,‏ Adapter ו־ViewHolder | שיעור מעשי | [04 — Requery — טבלה ומחיקה](/android/sqlite/04.requery-recyclerview-delete) |
 | Jetpack Compose בתוך פרויקט שהתחיל ב־Java/XML | שיעור מעשי | [192 — הוספת תמיכת Compose ו־Activity ב־Kotlin](/android/projectSteps/192supportJetPackCompose) |
@@ -229,13 +238,13 @@ menu_set: android
 
 | נושא | עומק | איפה לומדים |
 |---:|:---:|---:|
-| יצירת פרויקט Firebase וחיבור אפליקציית Android | שיעור מעשי | [018b — Firebase Project + RTDB + Authentication](/android/projectSteps/018b.FirebaseProjectRtdbAuthSetup) |
+| יצירת פרויקט Firebase וחיבור אפליקציית Android | שיעור מעשי | [RTDB 01 — פרויקט ומסד לצוות](/android/rtdb/01.live-table#firebase-setup)<br>[018b — Firebase Project + RTDB + Authentication](/android/projectSteps/018b.FirebaseProjectRtdbAuthSetup) |
 | `google-services.json`,‏ package name ותקלות התאמה | שיעור מעשי | [018b — בדיקות ותיקון No matching client](/android/projectSteps/018b.FirebaseProjectRtdbAuthSetup)<br>[191 — שינוי שם פרויקט מחובר לשירות](/android/projectSteps/191renameProject) |
 | Firebase Authentication במייל ובסיסמה | שיעור מעשי | [018c — Login ו־FBRef](/android/projectSteps/018c.EmailPasswordLoginAndFBRef) |
 | Google Sign-In,‏ OAuth,‏ SHA-1 ו־Firebase credential | שיעור מעשי | [018d — Google OAuth Login](/android/projectSteps/018d.GoogleOAuthLoginAndSHA1) |
 | זהות ב־Authentication לעומת פרופיל משתמש ב־RTDB | העמקה השוואתית עם קוד מקור | [021a — למה Presence משתמשת ב־User וב־TicTacMenu מספיק UID?](/android/projectSteps/021a.TicTacToeRTDBRooms#user-profile-vs-auth) |
-| `DatabaseReference`, כתיבה וקריאה מ־RTDB | שיעור מעשי | [021a — פרסום חדרי משחק](/android/projectSteps/021a.TicTacToeRTDBRooms) |
-| `ValueEventListener` ועדכונים בזמן אמת | שיעור מעשי והעמקה | [021a — רשימת חדרים חיה](/android/projectSteps/021a.TicTacToeRTDBRooms)<br>[021b — תרשימי זרימה בין שני מכשירים: הצטרפות, מהלך ואישור כתיבה](/android/projectSteps/021b.TicTacToeRTDBGame#rtdb-two-device-flow) |
+| `DatabaseReference`, כתיבה וקריאה מ־RTDB | שיעור מעשי | [RTDB 02 — כתיבה ומחיקה לפי נתיב](/android/rtdb/02.edit-vote#edit)<br>[RTDB 03 — מפתח חדש עם `push()`](/android/rtdb/03.add-vote#push)<br>[021a — פרסום חדרי משחק](/android/projectSteps/021a.TicTacToeRTDBRooms) |
+| `ValueEventListener` ועדכונים בזמן אמת | שיעור מעשי והעמקה | [RTDB 01 — חיבור והסרה של מאזין](/android/rtdb/01.live-table#listener)<br>[021a — רשימת חדרים חיה](/android/projectSteps/021a.TicTacToeRTDBRooms)<br>[021b — תרשימי זרימה בין שני מכשירים: הצטרפות, מהלך ואישור כתיבה](/android/projectSteps/021b.TicTacToeRTDBGame#rtdb-two-device-flow) |
 | הסרת listener והתאמה למחזור החיים | שיעור מעשי | [021a — ניקוי מאזין החדרים](/android/projectSteps/021a.TicTacToeRTDBRooms) |
 | מבנה נתונים ב־RTDB והמרת אובייקט Java לעץ JSON | העמקה עם קוד השוואתי ושאלות בדיקה | [021a — GameRoom מול Presence:‏ POJO/DTO,‏ Map ו־JSONObject](/android/projectSteps/021a.TicTacToeRTDBRooms#presence-rtdb-comparison)<br>[021a — serialization ו־deserialization ותפקיד הבנאי הריק](/android/projectSteps/021a.TicTacToeRTDBRooms#rtdb-serialization) |
 | בחירת היקף כתיבה, שדות חסרים ותחרות בין לקוחות | העמקה עיונית; ללא מעבדת transactions | [021a — setValue לעומת updateChildren, מחיקה, שינוי סכימה וגבולות המיפוי](/android/projectSteps/021a.TicTacToeRTDBRooms#presence-rtdb-comparison) |

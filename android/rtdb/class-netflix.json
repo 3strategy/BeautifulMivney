@@ -1,0 +1,35 @@
+{
+  "classNetflixRTDB": {
+    "students": {
+      "s1": "Maya",
+      "s2": "Noa",
+      "s3": "Dana"
+    },
+    "movies": {
+      "m1": {
+        "title": "Barbie",
+        "genre": "Comedy"
+      },
+      "m2": {
+        "title": "Dune",
+        "genre": "Sci-Fi"
+      },
+      "m3": {
+        "title": "Inside Out 2",
+        "genre": "Animation"
+      }
+    },
+    "votes": {
+      "s1": {
+        "m1": 9,
+        "m2": 8
+      },
+      "s2": {
+        "m2": 10
+      },
+      "s3": {
+        "m3": 9
+      }
+    }
+  }
+}

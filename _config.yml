@@ -252,6 +252,7 @@ navbar-links:
     - TicTacMenu — מסכים עד משחק רשת: "/android/projectSteps/"
     - CollectCircles — ציור ועבודה ברקע: "/android/CollectCircles/"
     - CollectCircles — English: "/android/CollectCircles/en/"
+    - Class Netflix — טבלה חיה עם RTDB: "/android/rtdb/"
     - SQLite ו־Requery — מהמכשיר ל־Railway: "/android/sqlite/"
     - Hex — משחק אופליין מול מחשב: "/android/hex5/"
     - Connect4 — ממשחק מקומי לרשת: "/android/Connect4/"

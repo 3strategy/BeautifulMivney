@@ -78,12 +78,13 @@ test('all 14 built lessons tag the correct neighbors, including boundaries', asy
   }
 });
 
-const { collectcircles, sqlite } = androidSequences.chains;
+const { collectcircles, sqlite, rtdb } = androidSequences.chains;
 const englishCircles = collectcircles.map(url => url.replace('/CollectCircles/', '/CollectCircles/en/'));
 for (const [name, chain, index, nextLabel, previousLabel] of [
   ['CollectCircles Hebrew', collectcircles, 1, 'לשיעור הבא', 'לשיעור הקודם'],
   ['CollectCircles English', englishCircles, 1, 'Next lesson', 'Previous lesson'],
   ['SQLite', sqlite, 5, 'לשיעור הבא', 'לשיעור הקודם'],
+  ['RTDB', rtdb, 1, 'לשיעור הבא', 'לשיעור הקודם'],
 ]) {
   test(`${name}: navbar arrows follow the lesson links after scrolling`, async ({ page }) => {
     const chapter = base + chain[index];
@@ -164,6 +165,7 @@ for (const [name, index] of [
   ['tictacmenu', 10], ['tictacmenu', 16],
   ['collectcircles', 5], ['collectcircles', 6], ['collectcircles', 12], ['hex', 3],
   ['sqlite', 0], ['sqlite', 4], ['sqlite', 5], ['sqlite', 7],
+  ['rtdb', 0], ['rtdb', 1], ['rtdb', 2],
 ]) {
   test(`${name} step ${index}: native swipes follow the chosen route both ways`, async ({ page }) => {
     const chain = androidSequences.chains[name];

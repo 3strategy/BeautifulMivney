@@ -58,6 +58,12 @@
       "/android/sqlite/05.railway",
       "/android/sqlite/06.android-client",
       "/android/sqlite/adapt"
+    ],
+    "rtdb": [
+      "/android/rtdb/",
+      "/android/rtdb/01.live-table",
+      "/android/rtdb/02.edit-vote",
+      "/android/rtdb/03.add-vote"
     ]
   },
   "pages": {
@@ -299,6 +305,22 @@
     },
     "/android/sqlite/adapt": {
       "prev": "/android/sqlite/06.android-client",
+      "next": null
+    },
+    "/android/rtdb/": {
+      "prev": null,
+      "next": "/android/rtdb/01.live-table"
+    },
+    "/android/rtdb/01.live-table": {
+      "prev": "/android/rtdb/",
+      "next": "/android/rtdb/02.edit-vote"
+    },
+    "/android/rtdb/02.edit-vote": {
+      "prev": "/android/rtdb/01.live-table",
+      "next": "/android/rtdb/03.add-vote"
+    },
+    "/android/rtdb/03.add-vote": {
+      "prev": "/android/rtdb/02.edit-vote",
       "next": null
     }
   }

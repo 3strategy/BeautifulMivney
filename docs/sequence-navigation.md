@@ -2,7 +2,7 @@
 
 The shared `assets/js/sequence-navigation.js` is loaded by the footer and activates
 only when `main` contains tagged links. Enabled sequences are the numbered
-`modelim` lessons, TicTacMenu 011–021b (including lettered steps), CollectCircles, Connect4, the two Android opening lessons, Hex 01–09, and SQLite/Requery.
+`modelim` lessons, TicTacMenu 011–021b (including lettered steps), CollectCircles, Connect4, the two Android opening lessons, Hex 01–09, SQLite/Requery, and Class Netflix with RTDB.
 The `modelim` course map and historical submissions remain outside its sequence.
 
 The Data Structures sequence follows the numbered menu from recursion (1),
@@ -32,6 +32,9 @@ forward to the 8–18 roadmap; that roadmap goes back to 6 or forward to 8.
 sequence is still swipeable when a student chooses chapter 15. Return swipes
 from the main route follow that route, not the previously visited side page.
 The teacher/development plan is not enabled.
+
+Class Netflix with RTDB follows /android/rtdb/ → 01 (live table) → 02 (edit and delete) → 03 (add votes).
+Links between the SQLite and RTDB routes are ordinary links.
 
 SQLite/Requery follows the course map → 01 → 02 → 03 → 04 → 04B → 05 → 06 → the project adaptation guide.
 The shortcut from 04B to the guide is an ordinary link. Swiping

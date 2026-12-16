@@ -23,9 +23,12 @@ tags: [Android, Java, roadmap]
 |---:|---:|---:|
 | [TicTacMenu]({{ '/android/projectSteps/' | relative_url }}) | מסכים, תפריט Fragments, מודל משחק, התחברות ומשחק בזמן אמת | הוספת Activities לפרויקט קיים |
 | [CollectCircles]({{ '/android/CollectCircles/' | relative_url }}) | משחק ציור ומגע, שמירה, התראות ועבודה ברקע | Empty Views Activity עם Java ו־View Binding |
-| [Requery]({{ '/android/sqlite/' | relative_url }}) | מסד SQLite מקומי עם קשרים, JOIN ורשימה שאפשר לערוך | Empty Views Activity ב־Java |
+| [Class Netflix עם RTDB]({{ '/android/rtdb/' | relative_url }}) | טבלת דירוגים שמתעדכנת בשני מכשירים, עריכה ומחיקה | פרויקט Java עם View Binding להורדה |
+| [Class Netflix עם SQLite ו־Requery]({{ '/android/sqlite/' | relative_url }}) | טבלאות עם קשרים ו־JOIN, עם אפשרות לשיתוף דרך שרת | Empty Views Activity ב־Java |
 | [Hex]({{ '/android/hex5/' | relative_url }}) | משחק משושים אופליין, עם יריב המבוסס על מודל מסופק | Empty Views Activity עם Java ו־View Binding |
 | [Connect4]({{ '/android/Connect4/' | relative_url }}) | ארבע בשורה, שמירה, יריב מחשב וחדרי משחק ברשת | Empty Views Activity עם Java ו־View Binding |
+
+לפרויקט השנתי בחרו **רק אחד** משני מסלולי Class Netflix. ההמלצה שלי היא [RTDB](/android/rtdb/), בהמשך לחדרי המשחק של TicTacMenu. למי שמעדיף מסד נתונים יחסי יש [מסלול SQLite עם Requery](/android/sqlite/).
 
 ## לומדים נושא מסוים
 

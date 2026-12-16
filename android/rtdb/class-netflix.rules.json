@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "classNetflixRTDB": {
+      ".read": true,
+      "students": {
+        "$student": {
+          ".write": "!data.exists() && newData.exists() && $student.length <= 32",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        }
+      },
+      "movies": {
+        "$movie": {
+          ".write": "!data.exists() && newData.exists() && $movie.length <= 32",
+          ".validate": "newData.hasChildren(['title', 'genre'])",
+          "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "genre": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "$other": { ".validate": false }
+        }
+      },
+      "votes": {
+        "$student": {
+          "$movie": {
+            ".write": "root.child('classNetflixRTDB/students').child($student).exists() && root.child('classNetflixRTDB/movies').child($movie).exists()",
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 10"
+          }
+        }
+      }
+    }
+  }
+}
