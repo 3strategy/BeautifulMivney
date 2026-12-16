@@ -1,13 +1,9 @@
-# Later incremental teaching plan
+# Class Netflix teaching sequence
 
-1. Build one Student table end to end: project, View Binding, Requery, SQLite, insert, and select.
-2. Add Movie and Watching, seed the graph, and visibly render it through relationship navigation.
-3. Replace navigation with the typed two-table INNER JOIN, then add all three insert dialogs and
-   complete the final verification.
-4. Replace the result TextView with RecyclerView and delete one Watching by its composite key.
+The live student entry point is [index.md](index.md). The first four checkpoints are
+Student, rated relationships, typed JOIN and inserts, then RecyclerView and Delete.
+04B completes local CRUD. Students who need sharing continue to 05 (their own Java
+server on Railway) and 06 (the same Android screen over Retrofit). Polling is optional.
 
-The fourth tutorial remains an extension of the three-step database lesson: it changes only the
-result UI and the one typed delete operation, while leaving the entities, seeding, and inserts
-unchanged.
-
-See `requery-step-split.md` for the detailed handoff: per-step file deltas, checkpoints, Javadoc timing, and the files/libraries to omit from the student-facing project.
+See [teacher verification and starter maintenance](_teacher/validation.md) and
+[the adaptation guide](adapt.md). The two LessonStudio scripts are in `_teacher/`.

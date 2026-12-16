@@ -1,20 +1,38 @@
 ---
 layout: page
-title: "Requery — מסד נתונים מקומי בארבעה שלבים"
-subtitle: "Entity, קשרים, JOIN ו־RecyclerView מתוך פרויקט Java/XML"
+title: "SQLite ו־Requery — ממכשיר אחד לשני טלפונים"
+subtitle: "Class Netflix ב־Java וב־XML. בונים טבלת דירוגים ולומדים מתי צריך שרת"
 permalink: /android/sqlite/
 lang: he
 full-width: true
-tags: [Android, Java, SQLite, Requery, roadmap]
+tags: [Android, Java, SQLite, Requery, Railway]
 ---
 
-ארבעה מדריכים קצרים בונים בהדרגה יישום Android עם SQLite ו־Requery. מתחילים מ־Empty Views Activity בשפת Java; כל מדריך ממשיך את הפרויקט העובד שהתקבל בסוף הקודם ומסתיים בתוצאה שאפשר להפעיל.
+**איך לסרט אחד יכולים להיות שני דירוגים?** מאיה נתנה ל־Dune ציון 8 ונועה נתנה לו 10.
+נבנה אפליקציה ששומרת מי צפה במה, מציגה את הדירוגים ומאפשרת לשנות כל אחד מהם בנפרד.
 
-| שלב | מה מוסיפים | מה בודקים בסיום |
+{: .box-note}
+מתחילים ב־Empty Views Activity בשפת Java וממשיכים באותו פרויקט. בסוף כל פרק מריצים ניסוי קטן.
+אם המידע נשאר במכשיר, סיימו ב־04B. אם משתמשים שונים צריכים לראות את אותו מידע, המשיכו ל־05 ול־06.
+
+## חלק א׳ · מסד מקומי
+
+| פרק | מה עושים | סימן שהצליח |
 |---:|---:|---:|
-| [01 — טבלת Student]({{ '/android/sqlite/01.requery-student' | relative_url }}) | Entity, יצירת מסד והצגת נתונים | שלושה תלמידים מופיעים על המסך |
-| [02 — קשר עם דירוג]({{ '/android/sqlite/02.requery-rated-relationship' | relative_url }}) | קשר רבים־לרבים ושדרוג סכימה | נתוני הקשר נגישים דרך ניווט |
-| [03 — JOIN והוספות]({{ '/android/sqlite/03.requery-join-and-inserts' | relative_url }}) | שאילתת INNER JOIN טיפוסית ושלושה טפסי הוספה | נתונים חדשים נכנסים ומופיעים ברשימה |
-| [04 — RecyclerView ומחיקה]({{ '/android/sqlite/04.requery-recyclerview-delete' | relative_url }}) | רשימה ממוחזרת ומחיקת קשר לפי מפתח מורכב | המחיקה נשמרת גם אחרי הפעלה מחדש |
+| [01 — טבלת Student](/android/sqlite/01.requery-student) | מגדירים Entity, פותחים SQLite ושומרים תלמידים | שלושה תלמידים נשארים אחרי הפעלה חוזרת |
+| [02 — קשר עם דירוג](/android/sqlite/02.requery-rated-relationship) | מוסיפים Movie ו־Watching ומשדרגים את המסד | ארבע צפיות מוצגות דרך הקשרים |
+| [03 — JOIN והוספות](/android/sqlite/03.requery-join-and-inserts) | מחברים שלוש טבלאות ומוסיפים שלושה טפסים | Lia מדרגת את Coco ומופיעה שורה חמישית |
+| [04 — RecyclerView ומחיקה](/android/sqlite/04.requery-recyclerview-delete) | בונים טבלה ומוחקים לפי שני מזהים | רק הצפייה שנבחרה נעלמת |
+| [04B — עריכה](/android/sqlite/04b.requery-edit) | משלימים CRUD על דירוגים | משנים למאיה את הדירוג של Dune וה־10 של נועה נשאר |
 
-לסקירת מושגים כללית על נתונים מקומיים ראו את [מפת הנושאים]({{ '/android/topics-index' | relative_url }}). למעבדה נפרדת על Room ושדרוג מסד ראו [מעבדה 12]({{ '/android/topics/12-room-persistence/' | relative_url }}).
+## חלק ב׳ · מסד משותף למי שצריך
+
+| פרק | מה עושים | סימן שהצליח |
+|---:|---:|---:|
+| [05 — SQLite ב־Railway](/android/sqlite/05.railway) | מפעילים שרת Java משלכם ומשלימים שתי פעולות | נתון שהוספתם נשאר גם אחרי פריסה חדשה |
+| [06 — מחברים את Android](/android/sqlite/06.android-client) | מחברים את אותם דיאלוגים ואת הטבלה לשרת | שינוי במכשיר א׳ מופיע בב׳ אחרי Refresh |
+
+שתי ערכות הקוד להורדה נמצאות בפרקים שלהן. אין צורך בשירות AI כדי לבצע את התרגילים.
+בסוף פרק 06 יש הרחבת רשות לרענון אוטומטי. משתמשים בנתונים מומצאים בלבד בשרת הציבורי.
+
+[איך מעבירים את הרעיון לפרויקט שלכם?](/android/sqlite/adapt) · [מפת הנושאים](/android/topics-index) · [מעבדה נפרדת על Room](/android/topics/12-room-persistence/)

@@ -1,11 +1,9 @@
-# Tutorial 4 handoff: RecyclerView + deleting Watching
+# Archived handoff for lesson 04
 
-This is a planning handoff for the agent that will write the next Hebrew tutorial. Do not merge it
-into the three existing tutorials. The tutorial should start from the completed result of
-`03.requery-join-and-inserts.md` and end at the tested source in
-`C:\Users\3stra\AndroidStudioProjects\sqlrequery`.
-
-Suggested final page name: `04.requery-recyclerview-delete.md`.
+The live page is [04](04.requery-recyclerview-delete.md). This records the historical
+pre-edit design. Use the tracked fourth checkpoint as the boundary. The current offline
+reference also supports editing. After completing 03 the expected row count is five,
+or four on a clean install. Current teacher notes are under `_teacher/validation.md`.
 
 ## One tutorial, one visible outcome
 

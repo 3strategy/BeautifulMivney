@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This file is a handoff to the Codex task that will later write the full guided tutorial. The current `sqlrequery` project is the tested destination. Rebuild toward it one concept at a time; do not present the final project as one large paste.
+These are the original four local milestones. See `_teacher/validation.md` for the tested 04B, 05 and 06 continuation. Rebuild toward it one concept at a time; do not present the final project as one large paste.
 
 The student's lesson is:
 
@@ -31,7 +31,7 @@ Keep the final Javadocs in the destination project. In the tutorial, introduce e
 - No architecture layer whose only purpose is production structure.
 - Build after every step that introduces annotations or generated types.
 
-## Proposed four-step tutorial
+## Four original runnable checkpoints
 
 Four steps are intentional. Each step is a mini-tutorial that starts from the previous working app
 and ends with new, runnable, visibly verifiable functionality. A step must include its objective,
@@ -62,7 +62,7 @@ Student-visible changes:
 - Explain why Watching is an entity: the Student–Movie relationship owns `rating`.
 - Make `studentId` and `movieId` non-null `@ManyToOne` foreign keys and the composite primary key.
 - Add `Database.addMovie` and `Database.addWatching`.
-- Expand the seed to three students, three movies, and four Watching rows.
+- Expand the seed to three students, three movies, and four Watching rows. Check Movie, reuse the existing students and allow all ratings to be deleted.
 - Temporarily select Watching entities and display each row through relationship navigation:
   `watching.getStudent().getName()`, `watching.getMovie().getTitle()`, and `getRating()`.
 
@@ -98,8 +98,14 @@ Replace only the monospaced result TextView with a tiny RecyclerView and adapter
 typed join tuples directly, add the composite-key ids to the select, and delete the clicked Watching
 with a typed Requery delete. Keep all three entities, the schema, seed, and inserts unchanged.
 
-Checkpoint: four rows appear with Delete buttons; deleting `Maya | Barbie | 9` leaves the other
-three rows, and the deletion survives restart.
+Checkpoint: after adding Lia in 03, five rows appear. Deleting Maya / Barbie leaves four.
+A clean install instead goes from four to three. Restart preserves deletions.
+
+### Continuation
+
+04B edits one rating with the same pair of IDs. Save this local checkpoint.
+05 deploys the supplied server and adds PUT and DELETE. 06 swaps the data source
+for Retrofit. See `_teacher/validation.md` for the checks and teaching boundaries.
 
 ## Files to omit from the student-facing code walkthrough
 
@@ -122,7 +128,9 @@ Database.java
 model/Student.java
 model/Movie.java
 model/Watching.java
+WatchAdapter.java
 activity_main.xml
+item_watching.xml
 strings.xml
 AndroidManifest.xml       (only if the tutorial changes it)
 ```

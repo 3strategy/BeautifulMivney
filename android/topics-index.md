@@ -67,14 +67,18 @@ menu_set: android
 - [05–07 — מהתראה מקומית ל־FCM ולתשתית ענן](/android/CollectCircles/05-07.student-roadmap)
 - [08–18 — ממשחק קצר לכלכלה מתמשכת, אנימציה ו־WorkManager](/android/CollectCircles/08-18.student-roadmap)
 
-### Requery — מסד SQLite מקומי בארבעה תוצרים עובדים
+### SQLite ו־Requery — מסד מקומי ושיתוף דרך Railway
 
-[מפת מסלול Requery]({{ '/android/sqlite/' | relative_url }}) מסבירה את רצף ארבעת התוצרים ואת מצב ההתחלה.
+[מפת מסלול Requery]({{ '/android/sqlite/' | relative_url }}) מציגה את המסלול המקומי עד 04B ואת ההמשך לשיתוף בין מכשירים.
 
 - [01 — Entity ראשון: Student מקצה לקצה](/android/sqlite/01.requery-student)
 - [02 — קשר רבים־לרבים עם דירוג ושדרוג סכימה](/android/sqlite/02.requery-rated-relationship)
 - [03 — INNER JOIN typed ושלושה טפסי הוספה](/android/sqlite/03.requery-join-and-inserts)
 - [04 — RecyclerView ומחיקה לפי מפתח מורכב](/android/sqlite/04.requery-recyclerview-delete)
+- [04B — עריכה והשלמת CRUD על דירוגים](/android/sqlite/04b.requery-edit)
+- [05 — שרת Java עם SQLite ב־Railway](/android/sqlite/05.railway)
+- [06 — Retrofit, רענון וניסוי בשני טלפונים](/android/sqlite/06.android-client)
+- [התאמה לפרויקט האישי](/android/sqlite/adapt)
 
 ### Hex — מלוח משושים למשחק אופליין מול מחשב
 
@@ -216,6 +220,8 @@ menu_set: android
 | שדרוג סכימה בלי למחוק נתונים | שיעור מעשי | [02 — Migration מגרסה 1 לגרסה 2](/android/sqlite/02.requery-rated-relationship) |
 | `INNER JOIN` typed ו־`Tuple` | שיעור מעשי | [03 — JOIN והוספות](/android/sqlite/03.requery-join-and-inserts) |
 | מחיקה לפי מפתח מורכב ורענון UI | שיעור מעשי | [04 — RecyclerView ומחיקת Watching](/android/sqlite/04.requery-recyclerview-delete) |
+| עריכה לפי מפתח מורכב | שיעור מעשי | [04B — השלמת CRUD](/android/sqlite/04b.requery-edit) |
+| SQLite משותף, שרת Java ו־Retrofit | שיעור מעשי | [05 — Railway](/android/sqlite/05.railway) · [06 — שני טלפונים](/android/sqlite/06.android-client) |
 | SQLite ישיר עם `SQLiteOpenHelper` ו־`Cursor` | שיעור מעשי חלופי | [5 — מדריך SQLite בסיסי](/android/amjad/5.DbWorkSqlite) |
 | Room,‏ DAO, עבודה ברקע, transaction ובדיקת migration | שיעור מעשי עם שתי גרסאות מסד | [12 — Favorite שנשמר ושדרוג מ־v1 ל־v2](/android/topics/12-room-persistence/) |
 

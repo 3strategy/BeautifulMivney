@@ -35,7 +35,7 @@ The three main teaching chains map to their completed companion projects as foll
 |:---|:---|:---|:---|
 | TicTacMenu | `android/projectSteps` (especially `013` onward) | `C:\Users\3stra\AndroidStudioProjects\TicTacMenu` | Activities, menus, Fragments, model separation, View Binding, authentication, Firebase RTDB and multiplayer state. |
 | CollectCircles | `android/CollectCircles` | `C:\Users\3stra\AndroidStudioProjects\CollectCircles` | Custom View/Canvas, touch and geometry, persistence, notifications/FCM, animation, JSON and WorkManager. |
-| Requery | `android/sqlite` | `C:\Users\3stra\AndroidStudioProjects\sqlrequery` | Entities, relationships, schema migration, typed JOINs, RecyclerView and composite-key deletion. |
+| Requery | `android/sqlite` | `C:\Users\3stra\AndroidStudioProjects\sqlrequery` | Entities, relationships, schema migration, typed JOINs, RecyclerView and rating CRUD. The sibling `sqlrequeryRailway` adds Java hosting and Retrofit. |
 
 When asked to analyze what an existing or future Android project contains, use the
 `android-project-concept-audit` skill as the first pass before diving into the code. Run its scanner
@@ -103,6 +103,12 @@ it to one separately tracked tool project and referencing/installing that single
   sets, test runner, JUnit/Espresso dependencies, and their version-catalog entries unchanged. They
   are omitted from the student-facing walkthrough because they are unrelated, not deleted from the
   project. The same distinction applies to other untouched template infrastructure.
+- The four original local lessons are followed by 04B (edit a rating and save an offline checkpoint).
+  Use `C:\Users\3stra\AndroidStudioProjects\sqlrequeryRailway` as the 05–06 hosted reference.
+  Use a new dedicated Android Railway project, never the Taba project or its volume. The 05 starter
+  omits the two student routes in Server.java. The 06 ZIP supplies only Api.java and Screen.java
+  plus the license. Retest both archives after editing their source. Teacher notes and LessonStudio
+  scripts live under `android/sqlite/_teacher`.
 - The core series has four runnable mini-tutorials. Each ends with working, observable
   functionality rather than setup alone: Student end to end; the rated relationship via navigation;
   the typed INNER JOIN together with all three interactive inserts; then a RecyclerView whose
