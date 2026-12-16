@@ -2,7 +2,7 @@
 
 The shared `assets/js/sequence-navigation.js` is loaded by the footer and activates
 only when `main` contains tagged links. Enabled sequences are the numbered
-`modelim` lessons, TicTacMenu 011–021b (including lettered steps), CollectCircles, Connect4, the two Android opening lessons, and Hex 01–09.
+`modelim` lessons, TicTacMenu 011–021b (including lettered steps), CollectCircles, Connect4, the two Android opening lessons, Hex 01–09, and SQLite/Requery.
 The `modelim` course map and historical submissions remain outside its sequence.
 
 The Data Structures sequence follows the numbered menu from recursion (1),
@@ -33,6 +33,9 @@ sequence is still swipeable when a student chooses chapter 15. Return swipes
 from the main route follow that route, not the previously visited side page.
 The teacher/development plan is not enabled.
 
+SQLite/Requery follows the course map → 01 → 02 → 03 → 04 → 04B → 05 → 06 → the project adaptation guide.
+The shortcut from 04B to the guide is an ordinary link. Swiping
+forward from 04B continues to Railway. Swiping back from the guide returns to 06.
 
 The published Hex route (`/android/hex5/`) follows 01 → 02 → 03 → 04 → 05 →
 06 → 07 → 08 → 09. Its map link is ordinary navigation.

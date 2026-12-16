@@ -78,13 +78,15 @@ test('all 14 built lessons tag the correct neighbors, including boundaries', asy
   }
 });
 
-for (const [language, folder, nextLabel, previousLabel] of [
-  ['Hebrew', '', 'לשיעור הבא', 'לשיעור הקודם'],
-  ['English', 'en/', 'Next lesson', 'Previous lesson'],
+const { collectcircles, sqlite } = androidSequences.chains;
+const englishCircles = collectcircles.map(url => url.replace('/CollectCircles/', '/CollectCircles/en/'));
+for (const [name, chain, index, nextLabel, previousLabel] of [
+  ['CollectCircles Hebrew', collectcircles, 1, 'לשיעור הבא', 'לשיעור הקודם'],
+  ['CollectCircles English', englishCircles, 1, 'Next lesson', 'Previous lesson'],
+  ['SQLite', sqlite, 5, 'לשיעור הבא', 'לשיעור הקודם'],
 ]) {
-  test(`CollectCircles ${language}: navbar arrows follow the lesson links after scrolling`, async ({ page }) => {
-    const course = `${base}/android/CollectCircles/${folder}`;
-    const chapter = `${course}02.collect-circles-game`;
+  test(`${name}: navbar arrows follow the lesson links after scrolling`, async ({ page }) => {
+    const chapter = base + chain[index];
     const title = page.locator('.navbar-page-title');
     const next = title.getByRole('link', { name: nextLabel });
     const previous = title.getByRole('link', { name: previousLabel });
@@ -97,17 +99,17 @@ for (const [language, folder, nextLabel, previousLabel] of [
     await scrollPastHeading();
     await expect(title).toBeVisible();
     await expect(next).toBeVisible();
-    await expect(previous).toHaveAttribute('href', `${course}01.collect-circles-drawing`);
+    await expect(previous).toHaveAttribute('href', base + chain[index - 1]);
     expect((await next.boundingBox()).x).toBeLessThan((await previous.boundingBox()).x);
     await next.click();
-    await expect(page).toHaveURL(url => url.pathname.replace(/\/$/, '') === new URL(`${course}03.collect-circles-finish`).pathname);
+    await expect(page).toHaveURL(url => url.pathname.replace(/\/$/, '') === chain[index + 1]);
 
     await scrollPastHeading();
     await expect(previous).toBeVisible();
     await previous.evaluate(link => link.focus({ preventScroll: true }));
     await expect(previous).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(url => url.pathname.replace(/\/$/, '') === new URL(chapter).pathname);
+    await expect(page).toHaveURL(url => url.pathname.replace(/\/$/, '') === chain[index]);
   });
 }
 
@@ -143,7 +145,7 @@ test('Android lessons and branches render consistent swipe links', async ({ page
 });
 
 test('English CollectCircles follows the short route through 15b', async ({ page }) => {
-  const chain = androidSequences.chains.collectcircles.map(url => url.replace('/CollectCircles/', '/CollectCircles/en/'));
+  const chain = englishCircles;
   for (const [index, url] of chain.entries()) {
     const response = await page.goto(base + url);
     expect(response.status(), url).toBe(200);
@@ -158,7 +160,11 @@ test('English CollectCircles follows the short route through 15b', async ({ page
   }
 });
 
-for (const [name, index] of [['tictacmenu', 10], ['tictacmenu', 16], ['collectcircles', 5], ['collectcircles', 6], ['collectcircles', 12], ['hex', 3]]) {
+for (const [name, index] of [
+  ['tictacmenu', 10], ['tictacmenu', 16],
+  ['collectcircles', 5], ['collectcircles', 6], ['collectcircles', 12], ['hex', 3],
+  ['sqlite', 0], ['sqlite', 4], ['sqlite', 5], ['sqlite', 7],
+]) {
   test(`${name} step ${index}: native swipes follow the chosen route both ways`, async ({ page }) => {
     const chain = androidSequences.chains[name];
     await page.goto(base + chain[index]);

@@ -47,6 +47,17 @@
       "/android/hex5/07-supplied-rl-models/",
       "/android/hex5/08-hint/",
       "/android/hex5/09-day-night-themes/"
+    ],
+    "sqlite": [
+      "/android/sqlite/",
+      "/android/sqlite/01.requery-student",
+      "/android/sqlite/02.requery-rated-relationship",
+      "/android/sqlite/03.requery-join-and-inserts",
+      "/android/sqlite/04.requery-recyclerview-delete",
+      "/android/sqlite/04b.requery-edit",
+      "/android/sqlite/05.railway",
+      "/android/sqlite/06.android-client",
+      "/android/sqlite/adapt"
     ]
   },
   "pages": {
@@ -252,6 +263,42 @@
     },
     "/android/hex5/09-day-night-themes/": {
       "prev": "/android/hex5/08-hint/",
+      "next": null
+    },
+    "/android/sqlite/": {
+      "prev": null,
+      "next": "/android/sqlite/01.requery-student"
+    },
+    "/android/sqlite/01.requery-student": {
+      "prev": "/android/sqlite/",
+      "next": "/android/sqlite/02.requery-rated-relationship"
+    },
+    "/android/sqlite/02.requery-rated-relationship": {
+      "prev": "/android/sqlite/01.requery-student",
+      "next": "/android/sqlite/03.requery-join-and-inserts"
+    },
+    "/android/sqlite/03.requery-join-and-inserts": {
+      "prev": "/android/sqlite/02.requery-rated-relationship",
+      "next": "/android/sqlite/04.requery-recyclerview-delete"
+    },
+    "/android/sqlite/04.requery-recyclerview-delete": {
+      "prev": "/android/sqlite/03.requery-join-and-inserts",
+      "next": "/android/sqlite/04b.requery-edit"
+    },
+    "/android/sqlite/04b.requery-edit": {
+      "prev": "/android/sqlite/04.requery-recyclerview-delete",
+      "next": "/android/sqlite/05.railway"
+    },
+    "/android/sqlite/05.railway": {
+      "prev": "/android/sqlite/04b.requery-edit",
+      "next": "/android/sqlite/06.android-client"
+    },
+    "/android/sqlite/06.android-client": {
+      "prev": "/android/sqlite/05.railway",
+      "next": "/android/sqlite/adapt"
+    },
+    "/android/sqlite/adapt": {
+      "prev": "/android/sqlite/06.android-client",
       "next": null
     }
   }

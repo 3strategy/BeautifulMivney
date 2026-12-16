@@ -7,7 +7,7 @@ full-width: true
 tags: [Android, SQLite, Requery]
 ---
 
-[מפת המסלול](/android/sqlite/) · [עצירה מקומית](/android/sqlite/04b.requery-edit) · [מסד משותף](/android/sqlite/06.android-client)
+[מפת המסלול](/android/sqlite/) · [עצירה מקומית](/android/sqlite/04b.requery-edit) · [חזרה ל־06 — מסד משותף](/android/sqlite/06.android-client){: data-sequence-nav="prev"}
 
 נסו להשלים משפט משלכם. **שחקן מצטרף לקבוצה ומקבל מספר חולצה.**
 אותו שחקן יכול ללבוש מספר אחר בקבוצה אחרת. איפה נשמור את המספר?
