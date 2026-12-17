@@ -237,16 +237,22 @@ navbar-links:
     - הבגרות החדשה - hackathon: "/android/unsorted/habagrut/"
 
   מתחילים באנדרואיד:
+    - כיתה י״א — מפת עשרת השיעורים: "/android/basics/"
+    - 1–3 · אפליקציה ראשונה:
+        - 1 — מונה נקודות: "/android/basics/01-score-counter/"
+        - 2 — מונה עם View Binding: "/android/basics/02-from-empty-to-basic-views/"
+        - 3 — מפת הפרויקט: "/android/basics/android-studio-intro/"
+    - 4–6 · מסך, אירועים ומצב:
+        - 4 — פריסות XML: "/android/basics/04-layouts/"
+        - 5 — לחיצה ומצב המסך: "/android/basics/05-events-debugging/"
+        - 6 — מחזור החיים של Activity: "/android/basics/06-activity-lifecycle/"
+    - 7–10 · שני מסכים וניווט:
+        - 7 — סרגל כלים ואילוצים: "/android/basics/07-toolbar/"
+        - 8 — המונה ב־Fragment: "/android/basics/08-first-fragment/"
+        - 9 — ניווט וחזרה: "/android/basics/09-navigation/"
+        - 10 — תפריט ועזרה: "/android/basics/10-menu-and-help/"
     - לאן ממשיכים באנדרואיד?: "/android/"
     - מפת נושאים ועומק הלימוד: "/android/topics-index"
-    - התחלה ב־Android Studio:
-        - שיעור ראשון — מונה נקודות: "/android/basics/01-score-counter/"
-        - שיעור שני — מונה עם View Binding: "/android/basics/02-from-empty-to-basic-views/"
-        - היכרות עם Android Studio דרך המונה: "/android/basics/android-studio-intro/"
-        - 03 Layouts בסיסי: "/android/alon/03.Layouts.pdf"
-        - 04 Activity: "/android/alon/04.Activity.pdf"
-        - הוספת Activities: "/android/projectSteps/011addingActivities"
-        - קיצור דרך לפירמוט קוד: "/android/projectSteps/012androidCodeFormatting"
 
   מסלולי פרויקט:
     - TicTacMenu — מסכים עד משחק רשת: "/android/projectSteps/"
@@ -256,6 +262,9 @@ navbar-links:
     - SQLite ו־Requery — מהמכשיר ל־Railway: "/android/sqlite/"
     - Hex — משחק אופליין מול מחשב: "/android/hex5/"
     - Connect4 — ממשחק מקומי לרשת: "/android/Connect4/"
+    - צעדים ראשונים ב־TicTacMenu:
+        - הוספת Activities: "/android/projectSteps/011addingActivities"
+        - קיצור דרך לפירמוט קוד: "/android/projectSteps/012androidCodeFormatting"
     - תרגילים קצרים:
         - ToDo List: "/android/amjad/Ex3.ToDoList"
         - SQLite בסיסי: "/android/amjad/5.DbWorkSqlite"
@@ -296,6 +305,8 @@ navbar-links:
         - סרטוני AppSchool: "https://appschoolfront.web.app/course/learn/wmdWWTs17sLTO8N20HtO"
         - מפגשי אנדרואיד עם זאב: "/android/zeev/meetings"
     - ממשק, פריסות וניווט:
+        - 03 Layouts בסיסי: "/android/alon/03.Layouts.pdf"
+        - 04 Activity: "/android/alon/04.Activity.pdf"
         - 05 תרגיל Layout: "/android/alon/05.Layout%20Exercise.pdf"
         - 05 דגם MVC/MVP: "/android/alon/05.LayoutExMVC.MVP"
         - 05 מודל תרגול: "/android/alon/05.LayoutExModel"

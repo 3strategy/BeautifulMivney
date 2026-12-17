@@ -1,0 +1,68 @@
+<section id="score-trace" aria-label="מעקב אחרי הניקוד" data-swipe-ignore hidden>
+  <label><input type="checkbox" checked> לדלג על <bdi>showScore()</bdi> בהפחתה</label>
+  <div class="trace-values" aria-live="polite" aria-atomic="true">
+    <div>בזיכרון · <bdi>score</bdi><strong dir="ltr">0</strong></div>
+    <div>במסך · <bdi>TextView</bdi><strong dir="ltr">0</strong></div>
+    <div class="trace-action">שני הערכים מתחילים ב־0.</div>
+  </div>
+  <div class="trace-buttons">
+    <button type="button" data-step="1">הוספת נקודה</button>
+    <button type="button" data-step="-1">הפחתת נקודה</button>
+    <button type="button" data-step="0">התחלה מחדש</button>
+  </div>
+</section>
+<style>
+#score-trace {
+  max-width: 38rem;
+  margin: 1.25rem auto;
+  padding: 1rem;
+  border: 1px solid #89b7b9;
+  border-radius: 1rem;
+  color: #123542;
+  background: #f2f8f7;
+  text-align: center;
+}
+#score-trace label { cursor: pointer; margin-bottom: .8rem; }
+#score-trace input { accent-color: #0a635b; }
+#score-trace .trace-values { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+#score-trace .trace-values > div { padding: .5rem; background: white; border-radius: .6rem; }
+#score-trace strong { display: block; font: 700 2.5rem/1.3 monospace; color: #145e60; }
+#score-trace .trace-action { grid-column: 1 / -1; }
+#score-trace .trace-values[data-different] .trace-action { color: #793412; background: #ffe6c2; }
+#score-trace .trace-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+#score-trace button {
+  flex: 1 1 auto;
+  background: #125b5e;
+  color: white;
+  border: 1px solid #125b5e;
+  padding: .55rem .7rem;
+  border-radius: .45rem;
+  cursor: pointer;
+}
+#score-trace button:last-child { color: #125b5e; background: white; }
+#score-trace button:hover { text-decoration: underline; }
+#score-trace button:focus-visible { outline: .2rem solid #984300; outline-offset: .1rem; }
+</style>
+<script>
+(() => {
+  const lab = document.getElementById('score-trace');
+  const skip = lab.querySelector('input');
+  const [field, label] = lab.querySelectorAll('strong');
+  const action = lab.querySelector('.trace-action');
+  let score = 0;
+  lab.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      const step = Number(button.dataset.step);
+      const skipped = step === -1 && skip.checked;
+      score = step ? score + step : 0;
+      field.textContent = String(score);
+      if (!skipped) label.textContent = field.textContent;
+      action.parentElement.toggleAttribute('data-different', field.textContent !== label.textContent);
+      action.textContent = !step ? 'שני הערכים חזרו ל־0.'
+        : skipped ? 'הפחתנו נקודה. התווית עדיין מציגה את הערך הקודם.'
+        : 'הפעלנו את showScore() והתווית מציגה את ערך השדה.';
+    });
+  });
+  lab.hidden = false;
+})();
+</script>

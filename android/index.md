@@ -2,20 +2,22 @@
 menu_set: android
 layout: page
 title: "לומדים Android"
-subtitle: "שיעור ראשון, מסלולי פרויקט ומעבדות נושא"
+subtitle: "שיעורי פתיחה בכיתה י״א, מסלולי פרויקט ומעבדות נושא"
 permalink: /android/
 lang: he
 full-width: true
 tags: [Android, Java, roadmap]
 ---
 
-כאן מתחילים לפי **מה שרוצים לבנות**. במסלול פרויקט מתקדמים מפרק לפרק באותו יישום; במעבדת נושא מתרגלים רעיון אחד בפרויקט קטן ומשווים את ענף התוצאה לענף הבסיס שלו.
-
 ## שיעורי פתיחה בכיתה י״א
 
-1. [מונה נקודות — אפליקציית Android ראשונה]({{ '/android/basics/01-score-counter/' | relative_url }}). מתחילים במחשבי המעבדה עם Basic Views Activity ב־Java, בונים מסך ומחברים כפתורים שמשנים את הניקוד.
-2. [בונים את המסכים של Basic Views Activity]({{ '/android/basics/02-from-empty-to-basic-views/' | relative_url }}). מתחילים ב־Empty Views Activity, מפעילים View Binding ומריצים מונה מתוך Activity. בהרחבה בונים סרגל כלים וניווט בין שני מסכים.
-3. [היכרות עם Android Studio דרך המונה]({{ '/android/basics/android-studio-intro/' | relative_url }}). עוקבים אחרי כפתור מהפריסה והמשאבים עד למאזין ב־Java, ואז ממשיכים לפריסות ול־Activity.
+[מפת עשרת השיעורים]({{ '/android/basics/' | relative_url }}) מציגה את השאלה שנחקור ואת הבדיקה בסוף כל שיעור. מתחילים במונה נקודות מוכן בחלקו. בהמשך בונים אותו שוב בפרויקט ריק ומוסיפים לו מסך הוראות ועזרה.
+
+{% for item in site.data.android_basics %}{% case forloop.index %}{% when 1 %}**אפליקציה ראשונה** · {% when 4 %}
+
+**מסך, אירועים ומצב** · {% when 7 %}
+
+**שני מסכים וניווט** · {% else %} · {% endcase %}[{{ forloop.index }}. {{ item.title }}]({{ item.url | relative_url }}){% endfor %}
 
 ## בוחרים מסלול פרויקט
 

@@ -9,14 +9,12 @@ menu_set: android
 ---
 
 {: .box-note}
-המפה עוזרת למצוא שיעור לפי **הרעיון שרוצים ללמוד**, ולא רק לפי שם הפרויקט. אם זו הפעם הראשונה שלכם ב־Android Studio, התחילו ב[שיעור מונה הנקודות](/android/basics/01-score-counter/); אם כבר יש לכם פרויקט, עברו ישירות לטבלת הנושא הדרוש.
+המפה עוזרת למצוא שיעור לפי **הרעיון שרוצים ללמוד**, ולא רק לפי שם הפרויקט. מתחילים בכיתה י״א? ב[מפת עשרת שיעורי הפתיחה](/android/basics/) תמצאו מסלול מ[מונה נקודות ראשון](/android/basics/01-score-counter/) עד יישום עם שני מסכים. אם כבר יש לכם פרויקט, עברו ישירות לטבלת הנושא הדרוש.
 
 ## איך קוראים את המפה?
 
-{: .table-he}
-
 | סימון עומק | מה תמצאו בקישור |
-|---|---|
+|---:|---:|
 | **שיעור מעשי** | בנייה מודרכת של תוצר עובד, עם קוד ושלבי בדיקה. |
 | **העמקה** | הסבר של הרעיון, השוואה או ניתוח שעוזרים להבין *למה* הקוד בנוי כך. |
 | **משלים** | אזכור קצר, תרגול, שאלות חזרה או שער למצגת/קובץ נוסף. זה אינו תחליף לשיעור מלא. |
@@ -125,13 +123,10 @@ menu_set: android
 
 ## Android Studio, מבנה הפרויקט ותהליך העבודה
 
-
-{: .table-he}
-
 | נושא | עומק | איפה לומדים |
 |---:|---:|---:|
 | יצירת `Activity` דרך Android Studio | שיעור מעשי | [011 — הוספת Activities](/android/projectSteps/011addingActivities)<br>[018a — יצירת LoginActivity מן ה־GUI](/android/projectSteps/018a.LoginActivityFromGui) |
-| `AndroidManifest`,‏ Launcher ורישום מסכים | שיעור מעשי | [014a — תפריט Fragments והגדרת Launcher](/android/projectSteps/014a.creatingFragmentsMenu)<br>[017 — שכפול ורישום Activity](/android/projectSteps/017DuplicateAndAddActivityToMenu)<br>[018a — LoginActivity כ־Launcher יחיד](/android/projectSteps/018a.LoginActivityFromGui) |
+| `AndroidManifest`,‏ Launcher ורישום מסכים | שיעור מעשי | [י״א 3 — מהסמל אל MainActivity](/android/basics/android-studio-intro/)<br>[014a — תפריט Fragments והגדרת Launcher](/android/projectSteps/014a.creatingFragmentsMenu)<br>[017 — שכפול ורישום Activity](/android/projectSteps/017DuplicateAndAddActivityToMenu)<br>[018a — LoginActivity כ־Launcher יחיד](/android/projectSteps/018a.LoginActivityFromGui) |
 | ניווט בתצוגת **Android** ומיקום קבצים | שיעור מעשי | [היכרות עם Android Studio דרך המונה](/android/basics/android-studio-intro/)<br>[01a — Layout Editor](/android/CollectCircles/01a.collect-circles-layout-editor)<br>[01 — Requery — הכנת Gradle וה־Entity הראשון](/android/sqlite/01.requery-student) |
 | Gradle,‏ `build.gradle.kts` ו־Version Catalog | שיעור מעשי | [01 — Requery — הוספת ספרייה ומעבד annotations](/android/sqlite/01.requery-student)<br>[06 — FCM — תלויות וערכים מקומיים](/android/CollectCircles/06.collect-circles-fcm-invitations)<br>[192 — תמיכה ב־Jetpack Compose](/android/projectSteps/192supportJetPackCompose) |
 | טיפול בהתנגשות גרסאות, AGP ו־SDK | שיעור מעשי | [027 — תיקון בעיית גרסאות](/android/projectSteps/027versionUpdates) |
@@ -143,14 +138,12 @@ menu_set: android
 
 ## Activities,‏ Intents וניווט
 
-{: .table-he}
-
 | נושא | עומק | איפה לומדים |
 |---:|---:|---:|
 | מעבר בין Activities בעזרת `Intent` מפורש | שיעור מעשי | [013 — Activities בתפריט Overflow](/android/projectSteps/013addingActivityToMenu)<br>[017 — שכפול Activity וניתוב מן המגירה](/android/projectSteps/017DuplicateAndAddActivityToMenu) |
-| תפריט Overflow וקובץ menu XML | שיעור מעשי | [013 — הוספת Activities לתפריט](/android/projectSteps/013addingActivityToMenu) |
+| תפריט Overflow וקובץ menu XML | שיעור מעשי | [י״א 10 — תפריט אודות ועזרה](/android/basics/10-menu-and-help/)<br>[013 — הוספת Activities לתפריט](/android/projectSteps/013addingActivityToMenu) |
 | Navigation Drawer,‏ `DrawerLayout` ו־`NavigationView` | שיעור מעשי | [014a — יצירת תפריט מגירה](/android/projectSteps/014a.creatingFragmentsMenu)<br>[014b — הוספת יעדים למגירה](/android/projectSteps/014b.AddingFragmentsToMenu) |
-| Fragments וניווט בתוך Activity יחיד | שיעור מעשי | [שיעור שני — שני מסכים, סרגל כלים ו־Back/Up](/android/basics/02-from-empty-to-basic-views/#navigation)<br>[014b — Fragments בתוך תפריט מגירה](/android/projectSteps/014b.AddingFragmentsToMenu)<br>[15b — שלושה Fragments ו־Bottom Navigation](/android/alon/15b.FragmentsTutorial)<br>[01 — הרחבה: יצירה מ־XML לעומת החלפה בקוד ו־Back](/android/topics/01-lifecycle-state/#fragment-control) |
+| Fragments וניווט בתוך Activity יחיד | שיעור מעשי | [י״א 7 — סרגל כלים](/android/basics/07-toolbar/)<br>[י״א 8 — המונה ב־Fragment](/android/basics/08-first-fragment/)<br>[י״א 9 — ניווט וחזרה למונה](/android/basics/09-navigation/)<br>[014b — Fragments בתוך תפריט מגירה](/android/projectSteps/014b.AddingFragmentsToMenu)<br>[15b — שלושה Fragments ו־Bottom Navigation](/android/alon/15b.FragmentsTutorial)<br>[01 — הרחבה: יצירה מ־XML לעומת החלפה בקוד ו־Back](/android/topics/01-lifecycle-state/#fragment-control) |
 | `onCreateView` לעומת `onViewCreated` | העמקה | [15b — מדריך Fragments](/android/alon/15b.FragmentsTutorial)<br>[01 — הרחבה: יצירת binding לעומת פריסה בבנאי Fragment](/android/topics/01-lifecycle-state/#fragment-control) |
 | קבלת תוצאה מפעולה חיצונית עם `ActivityResultLauncher` | שיעור מעשי | [15 — הרשאה, Photo Picker, מסמך ותמונת מצלמה](/android/topics/15-permission-result-contracts/)<br>**משלים:** [מפגשי אנדרואיד](/android/zeev/meetings#id-meeting-13-activity-result-launcher-course) |
 | מעבר מושהה עם `Handler` ו־`Looper` | שיעור מעשי | [018a — LoginActivity לפני חיבור Authentication](/android/projectSteps/018a.LoginActivityFromGui) |
@@ -159,7 +152,7 @@ menu_set: android
 
 | נושא | עומק | איפה לומדים |
 |---:|---:|---:|
-| מחזור החיים של `Activity` | שיעור מעשי | [01 — מעבדת שחזור: סיבוב, Bundle ושמירה מתמשכת](/android/topics/01-lifecycle-state/)<br>[הרחבה — הטריגר והתפקיד של כל callback ורצפי חזרה](/android/topics/01-lifecycle-state/#lifecycle-callbacks)<br>[03 — עצירת עדכוני זמן ב־`onStop`](/android/CollectCircles/03.collect-circles-finish)<br>[13 — חישוב התקדמות ב־`onStart` וב־`onStop`](/android/CollectCircles/13.collect-circles-offline-progress)<br>**משלים:** [מצגת מחזור החיים](/android/zeev/meetings#id-meeting-6-activity-lifecycle) |
+| מחזור החיים של `Activity` | שיעור מעשי | [י״א 6 — ניסוי חזרה ממסך הבית מול סיבוב](/android/basics/06-activity-lifecycle/)<br>[01 — מעבדת שחזור: סיבוב, Bundle ושמירה מתמשכת](/android/topics/01-lifecycle-state/)<br>[הרחבה — הטריגר והתפקיד של כל callback ורצפי חזרה](/android/topics/01-lifecycle-state/#lifecycle-callbacks)<br>[03 — עצירת עדכוני זמן ב־`onStop`](/android/CollectCircles/03.collect-circles-finish)<br>[13 — חישוב התקדמות ב־`onStart` וב־`onStop`](/android/CollectCircles/13.collect-circles-offline-progress)<br>**משלים:** [מצגת מחזור החיים](/android/zeev/meetings#id-meeting-6-activity-lifecycle) |
 | `SharedPreferences` לקריאה וכתיבה | שיעור מעשי | [03 — שמירת שיא](/android/CollectCircles/03.collect-circles-finish)<br>[08 — מצב משחק מתמשך](/android/CollectCircles/08.collect-circles-persistent-economy)<br>[018a — שמירת בחירת "הישאר מחובר"](/android/projectSteps/018a.LoginActivityFromGui) |
 | מצב בזיכרון לעומת מצב שנשמר במכשיר | העמקה | [08 — כלכלה מתמשכת ב־CollectCircles](/android/CollectCircles/08.collect-circles-persistent-economy) |
 | שמירת מצב מסך ב־`Bundle` | שיעור מעשי | [01 — שלושה מונים: שדה, Bundle ו־SharedPreferences](/android/topics/01-lifecycle-state/)<br>[Full English tutorial](/android/topics/01-lifecycle-state/en/)<br>[הרחבה — מי קורא לשמירה ואיך ה־Bundle מגיע ל־Activity ול־Fragment](/android/topics/01-lifecycle-state/#saved-state-flow)<br>**משלים:** [מצגת מחזור החיים](/android/zeev/meetings#id-meeting-6-activity-lifecycle) |
@@ -169,16 +162,14 @@ menu_set: android
 
 ## XML, רכיבי UI ו־View Binding
 
-{: .table-he}
-
 | נושא | עומק | איפה לומדים |
 |---:|---:|---:|
 | בניית מסך ב־Layout Editor | שיעור מעשי | [שיעור ראשון — מונה נקודות בגרירה](/android/basics/01-score-counter/#layout-editor)<br>[01a — CollectCircles — בניית המסך דרך ה־GUI](/android/CollectCircles/01a.collect-circles-layout-editor)<br>[018a — LoginActivity דרך ה־GUI](/android/projectSteps/018a.LoginActivityFromGui) |
-| XML layouts, אילוצים, משקלים ומשאבי `strings.xml` | שיעור מעשי | [שיעור ראשון — LinearLayout ומשאבי טקסט](/android/basics/01-score-counter/#part-a)<br>[01 — מסך המשחק CollectCircles](/android/CollectCircles/01.collect-circles-drawing)<br>[018a — מסך Login](/android/projectSteps/018a.LoginActivityFromGui)<br>[04 — טבלת Requery](/android/sqlite/04.requery-recyclerview-delete) |
+| XML layouts, אילוצים, משקלים ומשאבי `strings.xml` | שיעור מעשי | [י״א 4 — רוחב, מכלים ואילוצים](/android/basics/04-layouts/)<br>[שיעור ראשון — LinearLayout ומשאבי טקסט](/android/basics/01-score-counter/#part-a)<br>[01 — מסך המשחק CollectCircles](/android/CollectCircles/01.collect-circles-drawing)<br>[018a — מסך Login](/android/projectSteps/018a.LoginActivityFromGui)<br>[04 — טבלת Requery](/android/sqlite/04.requery-recyclerview-delete) |
 | נגישות, מסך גמיש, לוקליזציה ו־RTL | שיעור מעשי | [02 — מדף קריאה בשתי שפות עם קורא מסך ורבים](/android/topics/02-accessibility-adaptive-localization/) |
 | מצבי UI: טעינה, ריק, שגיאה, הצלחה ו־Retry | שיעור מעשי עם מקור מדומה | [03 — מעבדת מצבי המסך](/android/topics/03-ui-states-retry/) |
 | `View Binding` במקום `findViewById` | שיעור מעשי | [שיעור ראשון — שימוש ב־binding של התבנית](/android/basics/01-score-counter/#initial-score)<br>[שיעור שני — הפעלה ב־Empty Views Activity](/android/basics/02-from-empty-to-basic-views/#view-binding)<br>[019a — מעבר הדרגתי והמרת כל הפניות ל־UI במסך Login](/android/projectSteps/019a.BindingInsteadOfFindByID#login-ui-references)<br>[019b — MainActivity: מקוד התבנית לאתחול binding עם insets](/android/projectSteps/019bBindingsForMainActivity)<br>[019c — Fragments ו־MenuActivity](/android/projectSteps/019c.BindingForFragmentsAndMenuActivity)<br>[01 — Requery בפרויקט חדש](/android/sqlite/01.requery-student)<br>[01 — פתיחת Hex](/android/hex5/01-board/)<br>[01 — פתיחת Connect4](/android/Connect4/01.connect4-board/)<br>[01 — פתיחת CollectCircles](/android/CollectCircles/01.collect-circles-drawing)<br>[01 — תשתית פרויקט topics](/android/topics/01-lifecycle-state/)
-| אירועי לחיצה ו־listeners | שיעור מעשי | [שיעור ראשון — כפתורי הוספה והפחתה](/android/basics/01-score-counter/#part-b)<br>[015b — חיבור לוח המשחק למודל](/android/projectSteps/015b.AddingTicTacToeToMainActivity)<br>[03 — הוספות למסד דרך דיאלוגים](/android/sqlite/03.requery-join-and-inserts) |
+| אירועי לחיצה ו־listeners | שיעור מעשי | [י״א 5 — מעקב אחרי ערך השדה והתווית](/android/basics/05-events-debugging/)<br>[שיעור ראשון — כפתורי הוספה והפחתה](/android/basics/01-score-counter/#part-b)<br>[015b — חיבור לוח המשחק למודל](/android/projectSteps/015b.AddingTicTacToeToMainActivity)<br>[03 — הוספות למסד דרך דיאלוגים](/android/sqlite/03.requery-join-and-inserts) |
 | `AlertDialog` ו־Material Dialog | שיעור מעשי | [03 — הודעת סיום משחק](/android/CollectCircles/03.collect-circles-finish)<br>[10 — חנות Pushers](/android/CollectCircles/10.collect-circles-pusher-shop)<br>[03 — טפסי הוספה למסד](/android/sqlite/03.requery-join-and-inserts) |
 | `TableLayout` ושורת `TableRow` עם View Binding | שיעור מעשי | [RTDB 01 — שורה לכל הצבעה](/android/rtdb/01.live-table#listener) |
 | `Spinner` ו־`ArrayAdapter` | שיעור מעשי | [RTDB 03 — בחירת שם ושמירת המזהה](/android/rtdb/03.add-vote#choices)<br>[021a — בחירת חדר משחק ב־RTDB](/android/projectSteps/021a.TicTacToeRTDBRooms) |
@@ -295,7 +286,7 @@ menu_set: android
 |---:|:---:|---:|
 | בדיקת יחידה לפונקציית Java טהורה | שיעור מעשי | [10 — בדיקת מחיר Pusher](/android/CollectCircles/10.collect-circles-pusher-shop)<br>[13 — בדיקת מחשבון אופליין](/android/CollectCircles/13.collect-circles-offline-progress) |
 | בדיקת UI על אמולטור ורגרסיה למחזור חיים | שיעור מעשי | [05 — בדיקה שמגלה נסיגה ב־Bundle וב־Fragment](/android/topics/05-android-ui-tests/) |
-| אבחון שיטתי ב־Logcat,‏ debugger ו־Inspectors | שיעור מעשי עם תקלות מכוונות | [06 — מעבדת אבחון Build, קריסה, קיפאון, Layout ורשת](/android/topics/06-systematic-debugging/) |
+| אבחון שיטתי ב־Logcat,‏ debugger ו־Inspectors | שיעור מעשי עם תקלות מכוונות | [י״א 5 — נקודת עצירה במאזין לחיצה](/android/basics/05-events-debugging/)<br>[06 — מעבדת אבחון Build, קריסה, קיפאון, Layout ורשת](/android/topics/06-systematic-debugging/) |
 | כללי הרשאה בצד השרת ובדיקת משתמש מורשה מול תוקף | שיעור מעשי עם Firebase Emulator | [07 — כללי RTDB לפי בעלות ובדיקות שלושה משתמשים](/android/topics/07-rtdb-security-rules/) |
 | מבוא ל־HTTP ו־JSON: טקסט, מערך אובייקטים וטבלה | שיעור מעשי בעברית ובאנגלית עם Swagger ותרגול Notepad++ | [Petstore — GET, callbacks, המרה לאובייקטים ו־POST](/android/topics/petstore-json/he/)<br>[תרגיל רשות: JSON ב־preferences](/android/topics/petstore-json/he/05-preferences/)<br>[English](/android/topics/petstore-json/?lang=en) |
 | HTTP, לקוח API ו־JSON למודל טיפוסי | שיעור מעשי ובדיקות שרת מקומי | [08 — מבקשת GET ל־Todo עם Retrofit](/android/topics/08-http-client/) |

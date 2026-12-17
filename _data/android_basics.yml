@@ -1,0 +1,40 @@
+- title: "מונה נקודות"
+  url: /android/basics/01-score-counter/
+  question: "איך לחיצה משנה את המסך?"
+  task: "מריצים את התבנית ומגיעים מניקוד חיובי לשלילי."
+- title: "מונה עם View Binding"
+  url: /android/basics/02-from-empty-to-basic-views/
+  question: "מה התבנית הכינה עבורנו?"
+  task: "מחברים בעצמנו את הפריסה ל־Activity ובודקים את אותם כפתורים."
+- title: "מפת הפרויקט"
+  url: /android/basics/android-studio-intro/
+  question: "איך Android מגיעה לקוד שלנו?"
+  task: "עוקבים אחרי כפתור אחד ומשנים רק את הכיתוב שלו."
+- title: "פריסות XML"
+  url: /android/basics/04-layouts/
+  question: "מי קובע את רוחב הכפתור?"
+  task: "משווים שתי פריסות במסך צר ומחזירים את הפריסה המקורית."
+- title: "לחיצה ומצב המסך"
+  url: /android/basics/05-events-debugging/
+  question: "האם המספר שמוצג תמיד נכון?"
+  task: "עוצרים בתוך מאזין ומאתרים עדכון תצוגה חסר."
+- title: "מחזור החיים של Activity"
+  url: /android/basics/06-activity-lifecycle/
+  question: "לאן נעלמו הנקודות בסיבוב?"
+  task: "משווים חזרה ממסך הבית ליצירה מחדש ובודקים אם onCreate הופעלה."
+- title: "סרגל כלים ואילוצים"
+  url: /android/basics/07-toolbar/
+  question: "איך מפנים מקום לכותרת?"
+  task: "מעגנים את המונה מתחת לסרגל ומשאירים את הכפתורים פעילים."
+- title: "המונה ב־Fragment"
+  url: /android/basics/08-first-fragment/
+  question: "מה נשאר קבוע ומה מתחלף?"
+  task: "מעבירים את המונה למסך מתארח ומשווים את התוצאה לגרסה הקודמת."
+- title: "ניווט וחזרה"
+  url: /android/basics/09-navigation/
+  question: "מה ההבדל בין חזרה לפתיחת מסך חדש?"
+  task: "מוסיפים הוראות וחוזרים בשלוש דרכים לאותו ניקוד."
+- title: "תפריט ועזרה"
+  url: /android/basics/10-menu-and-help/
+  question: "איזו פעולה צריכה להיות זמינה בשני המסכים?"
+  task: "מוסיפים עזרה ואודות, עורכים בדיקה בזוגות ומסבירים שינוי עצמאי."

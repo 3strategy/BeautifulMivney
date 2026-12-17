@@ -1,5 +1,17 @@
 {
   "chains": {
+    "basics": [
+      "/android/basics/01-score-counter/",
+      "/android/basics/02-from-empty-to-basic-views/",
+      "/android/basics/android-studio-intro/",
+      "/android/basics/04-layouts/",
+      "/android/basics/05-events-debugging/",
+      "/android/basics/06-activity-lifecycle/",
+      "/android/basics/07-toolbar/",
+      "/android/basics/08-first-fragment/",
+      "/android/basics/09-navigation/",
+      "/android/basics/10-menu-and-help/"
+    ],
     "tictacmenu": [
       "/android/projectSteps/011addingActivities",
       "/android/projectSteps/012androidCodeFormatting",
@@ -67,6 +79,46 @@
     ]
   },
   "pages": {
+    "/android/basics/01-score-counter/": {
+      "prev": null,
+      "next": "/android/basics/02-from-empty-to-basic-views/"
+    },
+    "/android/basics/02-from-empty-to-basic-views/": {
+      "prev": "/android/basics/01-score-counter/",
+      "next": "/android/basics/android-studio-intro/"
+    },
+    "/android/basics/android-studio-intro/": {
+      "prev": "/android/basics/02-from-empty-to-basic-views/",
+      "next": "/android/basics/04-layouts/"
+    },
+    "/android/basics/04-layouts/": {
+      "prev": "/android/basics/android-studio-intro/",
+      "next": "/android/basics/05-events-debugging/"
+    },
+    "/android/basics/05-events-debugging/": {
+      "prev": "/android/basics/04-layouts/",
+      "next": "/android/basics/06-activity-lifecycle/"
+    },
+    "/android/basics/06-activity-lifecycle/": {
+      "prev": "/android/basics/05-events-debugging/",
+      "next": "/android/basics/07-toolbar/"
+    },
+    "/android/basics/07-toolbar/": {
+      "prev": "/android/basics/06-activity-lifecycle/",
+      "next": "/android/basics/08-first-fragment/"
+    },
+    "/android/basics/08-first-fragment/": {
+      "prev": "/android/basics/07-toolbar/",
+      "next": "/android/basics/09-navigation/"
+    },
+    "/android/basics/09-navigation/": {
+      "prev": "/android/basics/08-first-fragment/",
+      "next": "/android/basics/10-menu-and-help/"
+    },
+    "/android/basics/10-menu-and-help/": {
+      "prev": "/android/basics/09-navigation/",
+      "next": null
+    },
     "/android/projectSteps/011addingActivities": {
       "prev": null,
       "next": "/android/projectSteps/012androidCodeFormatting"

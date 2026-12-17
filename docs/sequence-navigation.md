@@ -2,7 +2,9 @@
 
 The shared `assets/js/sequence-navigation.js` is loaded by the footer and activates
 only when `main` contains tagged links. Enabled sequences are the numbered
-`modelim` lessons, TicTacMenu 011–021b (including lettered steps), CollectCircles, Connect4, the two Android opening lessons, Hex 01–09, SQLite/Requery, and Class Netflix with RTDB.
+`modelim` lessons, the ten Grade 11 Android lessons, TicTacMenu 011–021b
+(including lettered steps), CollectCircles, Connect4, Hex 01–09,
+SQLite/Requery, and Class Netflix with RTDB.
 The `modelim` course map and historical submissions remain outside its sequence.
 
 The Data Structures sequence follows the numbered menu from recursion (1),
@@ -10,6 +12,26 @@ complexity (2), and linked lists (3) to queues (4), stacks (5), and binary
 trees (6), then ends at the data structures Bagrut question index.
 
 ## Android routes
+
+The Grade 11 route under `/android/basics/` starts at the score counter and
+ends at menu and help. The Android landing page, course map and Android menu
+list the same ten lessons in order.
+
+1. Score counter
+2. Empty Views and View Binding
+3. Android Studio (`android-studio-intro/`)
+4. XML layouts
+5. Events and debugging
+6. Activity lifecycle
+7. Toolbar
+8. First Fragment
+9. Navigation
+10. Menu and help
+
+Lesson 2 keeps `#view-binding` and three earlier bookmarks. The links at
+`#first-fragment`, `#navigation` and `#toolbar-actions` lead to lessons 8, 9 and
+10 respectively. The next swipe from lesson 2 still opens lesson 3. Slides
+and follow-up projects use ordinary links outside the swipe route.
 
 TicTacMenu follows 011 → 012 → 013 → 014a → 014b → 015a → 015b → 016 → 017 →
 018a → 018b → standard 018c → 018d → 019a → 019b → 019c → 020 → 021a → 021b.
@@ -94,7 +116,9 @@ node node_modules/@playwright/test/cli.js test tests/sequence-navigation.spec.js
 ```
 
 The suite serves `_site` itself and uses Chromium's native touch injection in a
-390×844 mobile viewport. It checks all 14 lessons' rendered link destinations,
+390×844 mobile viewport. The Grade 11 checks cover both maps, the Android menu,
+lesson 2 bookmarks, every neighboring link, and swipes from Android Studio to
+layouts and back. The suite also checks the 14 `modelim` lessons' link destinations,
 navigation, browser history return, ordinary link clicks, boundaries, untagged
 pages, scrolling, controls, text selection, cancelled gestures, and zoom. It
 requires Playwright's Chromium browser. External resources are blocked so the

@@ -1,24 +1,37 @@
 ---
 layout: page
-title: "היכרות עם Android Studio דרך המונה"
-subtitle: "מוצאים את הפריסה, את המשאבים ואת הקוד בפרויקט שכבר עובד"
+title: "3 · היכרות עם Android Studio דרך המונה"
+subtitle: "מסמל האפליקציה אל ה־Activity, ומהכפתור אל המאזין"
 permalink: /android/basics/android-studio-intro/
 menu_set: android
 lang: he
-tags: [Android Studio, Java, XML, View Binding, מתחילים]
+lesson: 3
+tags: [Android, Java, י״א, Android Studio, XML, View Binding, מתחילים]
 ---
 
-[לשיעור השני — בונים את המסכים של Basic Views Activity]({{ '/android/basics/02-from-empty-to-basic-views/' | relative_url }}){: data-sequence-nav="prev"}
+{% include android/basics-nav.md %}
 
-פתחו את פרויקט המונה משיעור 2 והריצו אותו. מספיק שהמונה עובד בסוף חלק א. אם כבר הוספתם את ה־Fragments, בצעו את אותם צעדים בקבצים של המסך הראשון.
+{: .box-note}
+פתחו את `ScoreCounterLab` משיעור 2. במסך צריכים להופיע 0 ושני כפתורי ניקוד. אם יש גם **Next**, בדקו אם פתחתם את המונה מהשיעור הראשון.
+
+## מה קורה מרגע שלוחצים על Run?
+
+**Android Studio** הוא הכלי שבו אנו עורכים את הפרויקט. **Gradle** מריץ את משימות הבנייה בעזרת כלי הפיתוח של Android שב־**SDK**. בהרצת המעבדה מתקבלת חבילת התקנה מסוג **APK**. סביבת הפיתוח מתקינה אותה באמולטור, מכשיר מדומה שמריץ בעצמו את מערכת Android.
+
+1. הריצו את המונה. לחצו **Home** באמולטור ופתחו את היישום דרך הסמל שלו. מי מפעיל אותו כעת?
+2. בתצוגת **Android** פתחו **app > manifests > AndroidManifest.xml**. חפשו `LAUNCHER` ו־`MAIN` ובדקו באיזו תגית `activity` הם נמצאים. מצאו בה את `.MainActivity`.
+3. עברו למחלקה הזאת ומצאו את `onCreate`. מערכת Android קוראת לה כשהיא יוצרת מופע של ה־Activity. חפשו את `inflate` שיוצרת את עץ הפקדים ואת `setContentView` שמציגה אותו.
+
+{: .box-success}
+אחרי ההתקנה אפשר לפתוח את היישום גם מהסמל במכשיר. אם כבר יש מופע פעיל, Android יכולה להחזיר אותנו אליו. בשיעור 6 נבדוק מתי נוצר מופע חדש.
 
 ## מוצאים את הקבצים בתצוגת Android
 
 | מה מחפשים | איפה מחפשים |
 |---:|---:|
-| הרכיבים שמופיעים במסך וסדר ההצגה שלהם | **app > res > layout**. פתחו `activity_main.xml`. אם העברתם את המונה ל־Fragment, פתחו `fragment_first.xml`. |
+| הרכיבים שמופיעים במסך וסדר ההצגה שלהם | **app > res > layout**. פתחו `activity_main.xml`. |
 | הטקסט שמופיע על כפתור ההוספה | **app > res > values > strings.xml**. חפשו את `score_add`. |
-| מה קורה בלחיצה | **app > kotlin+java > החבילה של הפרויקט**. חפשו את המאזין של `binding.buttonPlus` ב־`MainActivity.java` או ב־`FirstFragment.java`, לפי הגרסה שלכם. |
+| מה קורה בלחיצה | **app > kotlin+java > החבילה של הפרויקט**. חפשו את המאזין של `binding.buttonPlus` ב־`MainActivity.java`. |
 | איפה הפעלתם View Binding | **Gradle Scripts > build.gradle.kts (Module :app)**. מצאו את `viewBinding = true`. |
 
 ## עוקבים אחרי כפתור אחד
@@ -30,14 +43,25 @@ tags: [Android Studio, Java, XML, View Binding, מתחילים]
 {: .box-success}
 אם הכיתוב השתנה והלחיצה עדיין הוסיפה 1, מצאתם את ההבדל בין הגדרת הכיתוב במשאב לבין הטיפול בלחיצה בקוד. המזהה בפריסה הוא שמאפשר ל־View Binding להציע בקוד את `binding.buttonPlus`.
 
-## ממשיכים לפריסות ול־Activity
+## משימת איתור בזוגות
 
-ב־**03 Layouts בסיסי** התחילו בעמודים 2–6. מצאו במונה את ה־`LinearLayout` ואת `orientation="vertical"`. נסו לשנות ל־`horizontal` בתצוגה המקדימה ולראות מה קורה לסדר הרכיבים. בסיום החזירו ל־`vertical`.
+שותף אחד מציע דרישה בלי לנקוב בשם קובץ. השני פותח את הקובץ המתאים ומצביע על השורה, בלי לערוך עדיין. החליפו תפקידים בכל סיבוב.
 
-[לשלב הבא — 03 Layouts בסיסי]({{ '/android/alon/03.Layouts.pdf' | relative_url }}#page=2){: data-sequence-nav="next"}
+{: .alefbet}
+1. להחליף את המילים **הפחתת נקודה** במילה **הפחתה**.
+2. להציג את כפתור ההפחתה מעל כפתור ההוספה.
+3. להפחית שתי נקודות בלחיצה אחת.
 
-ב־**04 Activity**, עמודים 2–5 מדגימים איך מציגים פריסה ואיך מחברים אירוע לחיצה. כשהמצגת מחפשת רכיב עם `findViewById`, מצאו את ההפניה המקבילה דרך `binding` בקוד שלכם. בתרגיל המונה בעמודים 6–7 אפשר להמשיך לעבוד עם View Binding. [04 Activity]({{ '/android/alon/04.Activity.pdf' | relative_url }})
+<details markdown="1"><summary>בדקו את הבחירות</summary>
+
+הכיתוב מגיע מ־`score_subtract` ב־`strings.xml`. הסדר נקבע לפי מיקום שני רכיבי ה־`Button` בתוך ה־`LinearLayout` ב־`activity_main.xml`. כמות הנקודות משתנה במאזין של `binding.buttonMinus` ב־`MainActivity.java`. אם נשנה את הכלל, נצטרך להתאים אליו גם את הכיתוב.
+
+</details>
+
+**לפני שממשיכים** הריצו שוב עם הכיתוב המקורי. ודאו שלחיצה על הוספה ואחריה הפחתה מחזירות ל־0.
 
 ## מצגת לעיון
 
 במצגת של אלון חימוביץ׳, עמודים 4–9 מציגים את מבנה הפרויקט, חלון הפריסה וכפתורי ההרצה. עמוד 11 מציג את **Logcat**, חלון ההודעות של המכשיר והאפליקציה בזמן ריצה. [מצגת ההיכרות המקורית]({{ '/android/alon/02.Intro.pdf' | relative_url }}#page=4)
+
+{% include android/basics-nav.md %}
