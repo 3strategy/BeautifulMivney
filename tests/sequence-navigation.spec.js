@@ -164,11 +164,60 @@ test('Grade 11 Android maps and menu list the ten opening lessons in order', asy
   for (const url of ['/android/', '/android/basics/']) {
     await page.goto(base + url);
     for (const scope of ['main', '#main-navbar [data-menu-sets~="android"]:not([hidden])']) {
-      const links = await page.locator(`${scope} a[href^="/android/basics/"]`)
+      const links = await page.locator(`${scope} a[href^="/android/basics/"]:not([hreflang])`)
         .evaluateAll(items => items.map(link => link.getAttribute('href')));
       expect(links.filter(href => href !== '/android/basics/'), `${url} ${scope}`).toEqual(chain);
     }
   }
+});
+
+const russianMap = '/android/basics/ru/';
+const russianLessons = androidSequences.chains.basics.map(url => url.replace('/android/basics/', russianMap));
+
+test('Grade 11 Russian map, project notices, lesson links and arrows stay in sequence', async ({ page }) => {
+  await page.goto(base + russianMap);
+  expect(await page.locator('.android-basics-map a').evaluateAll(links => links.map(a => a.pathname))).toEqual(russianLessons);
+  for (const [i, url] of russianLessons.entries()) {
+    await page.goto(base + url);
+    await expect(page.locator('main')).toHaveCSS('direction', 'ltr');
+    await expect(page.locator('main nav:has([data-sequence-nav]) + p strong').first()).toHaveText(i < 2 ? 'Новый проект' : 'Продолжаем в том же проекте');
+    await expect(page.locator('main nav:has([data-sequence-nav]) + p code').first()).toHaveText(i === 0 ? 'ScoreCounter' : 'ScoreCounterLab');
+    await expect(page.locator('a[hreflang="he"]').first()).toHaveAttribute('href', androidSequences.chains.basics[i] + '?lang=he');
+    await scrollPastHeading(page);
+    for (const [direction, neighbor, name] of [['prev', i - 1, 'Предыдущий урок'], ['next', i + 1, 'Следующий урок']]) {
+      const links = page.locator('main a[data-sequence-nav="' + direction + '"]');
+      const destination = russianLessons[neighbor];
+      await expect(links).toHaveCount(destination ? 2 : 0);
+      if (!destination) continue;
+      for (const link of await links.all()) await expect(link).toHaveAttribute('href', destination);
+      const arrow = page.locator('.navbar-page-title').getByRole('link', { name });
+      await expect(arrow).toBeVisible();
+      await expect(arrow).toHaveAttribute('href', base + destination);
+    }
+    if (i === 5 || i === 8) {
+      const clip = i === 5 ? 'activity-lifecycle' : 'navigation';
+      await expect(page.locator('.lesson-player[data-swipe-ignore] iframe')).toHaveAttribute('src', new RegExp('/mivney/' + clip + '/[?]lang=ru$'));
+    }
+  }
+});
+
+test('Grade 11 switches languages, swipes and traces the score in Russian', async ({ page }) => {
+  await page.goto(base + androidSequences.chains.basics[3]);
+  await page.locator('#lesson-language-preference').selectOption('ru');
+  await expect(page).toHaveURL(url => url.pathname === russianLessons[3]);
+  await readingSurface(page);
+  await swipe(page, [100, 330], [285, 334]);
+  await expect(page).toHaveURL(url => url.pathname === russianLessons[4]);
+  const lab = page.locator('#score-trace[data-swipe-ignore]');
+  for (const skip of [true, false]) {
+    await lab.getByText('Начать заново').press('Enter');
+    await lab.getByRole('checkbox').setChecked(skip);
+    await lab.getByText('Добавить очко').press('Enter');
+    await lab.getByText('Вычесть очко').press('Enter');
+    await expect(lab.locator('strong')).toHaveText(['0', skip ? '1' : '0']);
+  }
+  await page.locator('#lesson-language-preference').selectOption('he');
+  await expect(page).toHaveURL(url => url.pathname === androidSequences.chains.basics[4]);
 });
 
 test('Grade 11 starts a second project in lesson 2 and keeps it through lesson 10', async ({ page }) => {
@@ -181,7 +230,7 @@ test('Grade 11 starts a second project in lesson 2 and keeps it through lesson 1
     const template = ['Basic Views Activity', 'Empty Views Activity'][i];
     expect(projects[i]).toBe((template ? 'פרויקט חדש' : 'ממשיכים') + ' · ' + project);
     await page.goto(base + path);
-    const opening = page.locator('main nav + p');
+    const opening = page.locator('main nav:has([data-sequence-nav]) + p');
     await expect(opening).toHaveCount(1);
     await expect(opening.locator('code').first()).toHaveText(project);
     await expect(opening.locator('strong').first()).toHaveText(template ? 'פרויקט חדש' : 'ממשיכים באותו פרויקט');

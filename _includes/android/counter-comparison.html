@@ -1,11 +1,11 @@
-<div class="two-columns before-after" style="max-width: 43rem; margin: 1rem auto; text-align: center;">
+<div class="two-columns before-after" dir="rtl" style="max-width: 43rem; margin: 1rem auto; text-align: center;">
   <figure class="column">
-    <figcaption>לפני · {{ include.before }}</figcaption>
-    <img src="{{ '/assets/img/android-basics/counter-plain.png' | relative_url }}" alt="שני כפתורי ניקוד ממורכזים, כל אחד ברוחב התוכן שלו" loading="lazy"
+    <figcaption dir="auto">{% if page.lang == 'ru' %}До{% else %}לפני{% endif %} · {{ include.before }}</figcaption>
+    <img src="{{ '/assets/img/android-basics/counter-plain.png' | relative_url }}" alt="{% if page.lang == 'ru' %}Две кнопки по центру, ширина каждой зависит от текста{% else %}שני כפתורי ניקוד ממורכזים, כל אחד ברוחב התוכן שלו{% endif %}" loading="lazy"
          style="width: min(100%, 21rem); aspect-ratio: 3 / 2; object-fit: cover; object-position: top;">
   </figure>
   <figure class="column">
-    <figcaption>אחרי · {{ include.after }}</figcaption>
+    <figcaption dir="auto">{% if page.lang == 'ru' %}После{% else %}אחרי{% endif %} · {{ include.after }}</figcaption>
     <img src="{{ '/assets/img/android-basics/counter-' | append: include.image | append: '.png' | relative_url }}" alt="{{ include.alt }}" loading="lazy"
          style="width: min(100%, 21rem); aspect-ratio: 3 / 2; object-fit: cover; object-position: top;">
   </figure>

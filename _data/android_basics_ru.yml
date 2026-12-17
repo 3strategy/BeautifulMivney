@@ -1,0 +1,52 @@
+- title: "Счётчик очков"
+  url: /android/basics/ru/01-score-counter/
+  project: ScoreCounter
+  template: Basic Views Activity
+  question: "Как нажатие меняет экран?"
+  task: "Запускаем шаблон и переходим от положительного счёта к отрицательному."
+- title: "Счётчик с View Binding"
+  url: /android/basics/ru/02-from-empty-to-basic-views/
+  project: ScoreCounterLab
+  template: Empty Views Activity
+  question: "Что подготовил шаблон?"
+  task: "Сами связываем разметку с Activity и проверяем те же кнопки."
+- title: "Карта проекта"
+  url: /android/basics/ru/android-studio-intro/
+  project: ScoreCounterLab
+  question: "Как Android находит наш код?"
+  task: "Прослеживаем путь одной кнопки и меняем только её надпись."
+- title: "Разметка XML"
+  url: /android/basics/ru/04-layouts/
+  project: ScoreCounterLab
+  question: "От чего зависит ширина кнопки?"
+  task: "Сравниваем два варианта на узком экране и возвращаем исходную разметку."
+- title: "Нажатие и состояние экрана"
+  url: /android/basics/ru/05-events-debugging/
+  project: ScoreCounterLab
+  question: "Всегда ли видно верное число?"
+  task: "Останавливаемся в слушателе и находим пропущенное обновление."
+- title: "Жизненный цикл Activity"
+  url: /android/basics/ru/06-activity-lifecycle/
+  project: ScoreCounterLab
+  question: "Куда делись очки при повороте?"
+  task: "Сравниваем возврат с главного экрана и пересоздание Activity. Проверяем вызов onCreate."
+- title: "Панель инструментов и ограничения"
+  url: /android/basics/ru/07-toolbar/
+  project: ScoreCounterLab
+  question: "Как освободить место для заголовка?"
+  task: "Закрепляем счётчик под панелью и проверяем кнопки."
+- title: "Счётчик во фрагменте"
+  url: /android/basics/ru/08-first-fragment/
+  project: ScoreCounterLab
+  question: "Что остаётся на месте, а что меняется?"
+  task: "Переносим счётчик во фрагмент и сравниваем с прежней версией."
+- title: "Навигация и возврат"
+  url: /android/basics/ru/09-navigation/
+  project: ScoreCounterLab
+  question: "Чем возврат отличается от открытия нового экрана?"
+  task: "Добавляем правила и тремя способами возвращаемся к прежнему счёту."
+- title: "Меню и справка"
+  url: /android/basics/ru/10-menu-and-help/
+  project: ScoreCounterLab
+  question: "Что должно быть доступно на обоих экранах?"
+  task: "Добавляем справку и сведения о приложении, проверяем в парах и объясняем свою правку."
