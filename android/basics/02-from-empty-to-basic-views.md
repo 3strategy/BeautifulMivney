@@ -10,10 +10,10 @@ full-width: true
 tags: [Android, Java, י״א, XML, View Binding, מתחילים]
 ---
 
-{% include android/basics-nav.md %}
+{% include android/basics-nav.md opening=true %}
 
 {: .box-success}
-בשיעור הראשון בניתם מונה בתוך פרויקט שבו התבנית כבר יצרה את ה־View Binding ואת שני המסכים. הפעם תפתחו פרויקט Java נפרד, תפעילו בו את ה־View Binding בעצמכם ותחברו את כפתורי המונה ל־`MainActivity`. בסוף שלב 3 תוכלו להריץ את המונה ולהסביר איך לחיצה משנה את המספר על המסך.
+בשיעור הראשון בניתם מונה בתוך פרויקט שבו התבנית כבר יצרה את ה־View Binding ואת שני המסכים. ב־`ScoreCounterLab` תפעילו את ה־View Binding בעצמכם ותחברו את כפתורי המונה ל־`MainActivity`. בסוף שלב 3 תוכלו להריץ את המונה ולהסביר איך לחיצה משנה את המספר על המסך.
 
 ## מה קיבלנו מהתבנית?
 

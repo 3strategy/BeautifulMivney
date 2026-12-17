@@ -10,9 +10,9 @@ full-width: true
 tags: [Android, Java, י״א, debugger, events, View Binding]
 ---
 
-{% include android/basics-nav.md %}
+{% include android/basics-nav.md opening=true %}
 
-פתחו את `MainActivity.java` ב־`ScoreCounterLab`. משתמש מדווח שלחצן ההפחתה הפסיק להגיב, אבל אחרי לחיצה על הוספה הניקוד דווקא ירד. איך נבדיל בין לחיצה שלא נקלטה לבין שינוי שנקלט ולא הוצג?
+ודאו ששני הכפתורים חזרו לרוחב המקורי ופתחו את `MainActivity.java`. משתמש מדווח שלחצן ההפחתה הפסיק להגיב, אבל אחרי לחיצה על הוספה הניקוד דווקא ירד. איך נבדיל בין לחיצה שלא נקלטה לבין שינוי שנקלט ולא הוצג?
 
 ## רישום, אירוע ותצוגה
 

@@ -171,6 +171,24 @@ test('Grade 11 Android maps and menu list the ten opening lessons in order', asy
   }
 });
 
+test('Grade 11 starts a second project in lesson 2 and keeps it through lesson 10', async ({ page }) => {
+  const chain = androidSequences.chains.basics;
+  await page.goto(base + '/android/basics/');
+  const projects = await page.locator('main table tbody td:nth-child(2)').allTextContents();
+  expect(projects).toHaveLength(chain.length);
+  for (const [i, path] of chain.entries()) {
+    const project = i === 0 ? 'ScoreCounter' : 'ScoreCounterLab';
+    const template = ['Basic Views Activity', 'Empty Views Activity'][i];
+    expect(projects[i]).toBe((template ? 'פרויקט חדש' : 'ממשיכים') + ' · ' + project);
+    await page.goto(base + path);
+    const opening = page.locator('main nav + p');
+    await expect(opening).toHaveCount(1);
+    await expect(opening.locator('code').first()).toHaveText(project);
+    await expect(opening.locator('strong').first()).toHaveText(template ? 'פרויקט חדש' : 'ממשיכים באותו פרויקט');
+    await expect(opening).toContainText(template || 'שיעור ' + i + '.');
+  }
+});
+
 test('Grade 11 Android lesson 2 keeps its bookmarks and links to the moved sections', async ({ page }) => {
   const chain = androidSequences.chains.basics;
   await page.goto(base + chain[1]);

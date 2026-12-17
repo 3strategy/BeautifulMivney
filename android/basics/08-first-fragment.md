@@ -10,9 +10,9 @@ full-width: true
 tags: [Android, Java, י״א, Fragments, View Binding, Navigation]
 ---
 
-{% include android/basics-nav.md %}
+{% include android/basics-nav.md opening=true %}
 
-בשיעור 1 התבנית הכינה עבורנו `FirstFragment`. כעת נבנה אחד בעצמנו. פתחו את `ScoreCounterLab` משיעור 7 וודאו שהמונה עובד מתחת לסרגל. המטרה היא שהמונה ייראה ויפעל כמו קודם, אבל נוכל להחליף את תוכן המסך בלי להחליף את הסרגל.
+ודאו שהמונה עובד מתחת לסרגל. בשיעור 1 התבנית הכינה עבורנו `FirstFragment`. עכשיו נוסיף `FirstFragment` משלנו ל־`ScoreCounterLab`. המטרה היא שהמונה ייראה ויפעל כמו קודם, אבל נוכל להחליף את תוכן המסך בלי להחליף את הסרגל.
 
 ## מי אחראי על מה?
 

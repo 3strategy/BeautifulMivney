@@ -9,10 +9,10 @@ lesson: 3
 tags: [Android, Java, י״א, Android Studio, XML, View Binding, מתחילים]
 ---
 
-{% include android/basics-nav.md %}
+{% include android/basics-nav.md opening=true %}
 
 {: .box-note}
-פתחו את `ScoreCounterLab` משיעור 2. במסך צריכים להופיע 0 ושני כפתורי ניקוד. אם יש גם **Next**, בדקו אם פתחתם את המונה מהשיעור הראשון.
+הריצו את המונה. במסך הפתיחה צריכים להופיע 0 ושני כפתורי ניקוד. אם יש גם **Next**, בדקו אם פתחתם את המונה מהשיעור הראשון.
 
 ## מה קורה מרגע שלוחצים על Run?
 

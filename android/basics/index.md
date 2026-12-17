@@ -12,12 +12,30 @@ full-width: true
 במשחק בין שתי קבוצות הגענו ל־3 נקודות. פתחנו את ההוראות וחזרנו. האם עדיין נראה 3? ומה יקרה אם נסובב את הטלפון? כדי לענות נבנה מונה ונעקוב אחרי הניקוד מהלחיצה ועד להצגה מחדש של המסך.
 
 {: .box-note}
-**מה פותחים במעבדה?** בשיעור 1 יוצרים את `ScoreCounter` בתבנית **Basic Views Activity**. בשיעור 2 שומרים אותו להשוואה ויוצרים פעם אחת את `ScoreCounterLab` בתבנית **Empty Views Activity**. ממשיכים באותו פרויקט עד שיעור 10. בשניהם בוחרים Java ועובדים עם XML.
+**עשרה שיעורים, שני פרויקטים.** בוחרים **New Project** פעמיים בלבד. בשיעור 1 יוצרים את `ScoreCounter` בתבנית **Basic Views Activity** ושומרים אותו להשוואה. בשיעור 2 יוצרים בתיקייה נפרדת את `ScoreCounterLab` בתבנית **Empty Views Activity**. **בשיעורים 3–10 פותחים בכל פעם את אותו `ScoreCounterLab`** וממשיכים מהשיעור הקודם. בשני הפרויקטים עובדים ב־Java וב־XML.
 
-| שיעור | השאלה שלנו | מה נוכל להדגים בסוף |
-|---:|---:|---:|
-{% for item in site.data.android_basics %}| [{{ forloop.index }} · {{ item.title }}]({{ item.url | relative_url }}) | {{ item.question }} | {{ item.task }} |
-{% endfor %}
+| שיעור | מה פותחים? | השאלה שלנו | מה נוכל להדגים בסוף |
+|---:|---:|---:|---:|
+{% for item in site.data.android_basics %}| [{{ forloop.index }} · {{ item.title }}]({{ item.url | relative_url }}) | {% if item.template %}**פרויקט חדש**{% else %}ממשיכים{% endif %} · `{{ item.project }}` | {{ item.question }} | {{ item.task }} |
+{% endfor %}{: .android-basics-map}
+
+<style>
+@media (max-width: 48rem) {
+  .android-basics-map thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .android-basics-map tbody, .android-basics-map tr, .android-basics-map td { display: block; }
+  .android-basics-map tr { padding: .6rem .75rem; }
+  .android-basics-map td { padding: .12rem 0; border: 0; }
+  .android-basics-map td:first-child { font-weight: bold; }
+  .android-basics-map td:nth-child(2) { font-size: .9em; }
+  .android-basics-map td:nth-child(3) { margin-top: .35rem; font-weight: bold; }
+}
+</style>
 
 ## למה בסדר הזה?
 

@@ -10,7 +10,7 @@ full-width: true
 tags: [Android, Java, י״א, XML, View Binding, מתחילים]
 ---
 
-{% include android/basics-nav.md %}
+{% include android/basics-nav.md opening=true %}
 
 {: .box-success}
 בסוף השיעור תוכלו להריץ באמולטור מונה נקודות משלכם. לחיצה אחת תוסיף נקודה ולחיצה אחרת תפחית נקודה. תוכלו גם להראות איפה המספר נשמר בקוד ואיזו שורה מעדכנת אותו על המסך.
@@ -37,7 +37,7 @@ tags: [Android, Java, י״א, XML, View Binding, מתחילים]
 
    ![אריח התבנית Basic Views Activity באשף יצירת הפרויקט]({{ '/assets/img/android-basics/basic-views-activity.png' | relative_url }})
 
-3. תנו לפרויקט שם, למשל `ScoreCounter`. בחרו **Java** בשדה **Language** ו־**Kotlin DSL** בשדה **Build configuration language**. לחצו **Finish**. את קוד האפליקציה נכתוב ב־Java. הגדרות הבנייה של Gradle יופיעו בקובצי `build.gradle.kts`.
+3. תנו לפרויקט את השם `ScoreCounter`. בחרו **Java** בשדה **Language** ו־**Kotlin DSL** בשדה **Build configuration language**. לחצו **Finish**. את קוד האפליקציה נכתוב ב־Java. הגדרות הבנייה של Gradle יופיעו בקובצי `build.gradle.kts`.
 
    ![חלון יצירת פרויקט Basic Views Activity כאשר Java מסומנת בשדה Language]({{ '/assets/img/android-basics/basic-views-java.png' | relative_url }})
 

@@ -10,9 +10,9 @@ full-width: true
 tags: [Android, Java, י״א, Fragments, Navigation, Back]
 ---
 
-{% include android/basics-nav.md %}
+{% include android/basics-nav.md opening=true %}
 
-פתחו את `ScoreCounterLab` משיעור 8. ודאו שהמונה מופיע בתוך `FirstFragment`. נרצה לפתוח את ההוראות כשיש לנו 2 נקודות ולחזור בדיוק לאותו משחק. האם כדאי ליצור מונה חדש בלחיצה על חזרה?
+ודאו שהמונה מופיע בתוך `FirstFragment`. נרצה לפתוח את ההוראות כשיש לנו 2 נקודות ולחזור בדיוק לאותו משחק. האם כדאי ליצור מונה חדש בלחיצה על חזרה?
 
 ## מה נשאר במחסנית?
 

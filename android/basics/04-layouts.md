@@ -10,9 +10,9 @@ full-width: true
 tags: [Android, Java, י״א, XML, LinearLayout, ConstraintLayout]
 ---
 
-{% include android/basics-nav.md %}
+{% include android/basics-nav.md opening=true %}
 
-פתחו את `activity_main.xml` של `ScoreCounterLab` ב־**app > res > layout** ובחרו **Split**. קיבלתם בקשה להרחיב את אזור הלחיצה על **הוספת נקודה**. הכפתור השני צריך להישאר בגודל הרגיל. לפני שנוגעים בקוד, הצביעו ב־**Component Tree** על הרכיב שהייתם משנים.
+ודאו שכפתור ההוספה חזר לכיתוב המקורי אחרי הניסוי. פתחו את `activity_main.xml` ב־**app > res > layout** ובחרו **Split**. קיבלתם בקשה להרחיב את אזור הלחיצה על **הוספת נקודה**. הכפתור השני צריך להישאר בגודל הרגיל. לפני שנוגעים בקוד, הצביעו ב־**Component Tree** על הרכיב שהייתם משנים.
 
 ## שני מכלים, שתי החלטות
 
