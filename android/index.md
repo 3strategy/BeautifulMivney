@@ -23,6 +23,7 @@ tags: [Android, Java, roadmap]
 
 | מסלול | מה בונים | נקודת כניסה |
 |---:|---:|---:|
+| [TicTacMenu עם View Binding מההתחלה](/android/projectStepsBinding/) | מגירה, משחק מקומי, SignalR, כניסה במייל וב־Google וחדרי RTDB | פרויקט Empty Views חדש |
 | [TicTacMenu]({{ '/android/projectSteps/' | relative_url }}) | מסכים, תפריט Fragments, מודל משחק, התחברות ומשחק בזמן אמת | הוספת Activities לפרויקט קיים |
 | [CollectCircles]({{ '/android/CollectCircles/' | relative_url }}) | משחק ציור ומגע, שמירה, התראות ועבודה ברקע | Empty Views Activity עם Java ו־View Binding |
 | [Class Netflix עם RTDB]({{ '/android/rtdb/' | relative_url }}) | טבלת דירוגים שמתעדכנת בשני מכשירים, עריכה ומחיקה | פרויקט Java עם View Binding להורדה |

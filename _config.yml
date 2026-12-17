@@ -255,6 +255,7 @@ navbar-links:
     - מפת נושאים ועומק הלימוד: "/android/topics-index"
 
   מסלולי פרויקט:
+    - TicTacMenu — View Binding מההתחלה: "/android/projectStepsBinding/"
     - TicTacMenu — מסכים עד משחק רשת: "/android/projectSteps/"
     - CollectCircles — ציור ועבודה ברקע: "/android/CollectCircles/"
     - CollectCircles — English: "/android/CollectCircles/en/"
