@@ -31,7 +31,7 @@ flowchart LR
 
 ## 1. מוסיפים את ספריות הניווט
 
-ב־**Gradle Scripts > libs.versions.toml** הוסיפו גרסה משותפת לשתי ספריות הניווט. ספריית `navigation-fragment` מספקת את המארח ואת הניווט בין Fragments. ספריית `navigation-ui` מחברת את גרף הניווט לסרגל הכלים.
+ב־**Gradle Scripts > libs.versions.toml** הוסיפו גרסה משותפת לשתי ספריות הניווט. כמו שראינו ב[קטלוג הגרסאות בשיעור 3]({{ '/android/basics/android-studio-intro/' | relative_url }}#version-catalog), כל `version.ref` מפנה לשם ב־`[versions]`. כאן שתי הספריות יפנו אל `navigation`, ולכן בעת שדרוג נעדכן מספר אחד. ספריית `navigation-fragment` מספקת את המארח ואת הניווט בין Fragments. ספריית `navigation-ui` מחברת את גרף הניווט לסרגל הכלים.
 
 השאירו את הגרסאות הקיימות בפרויקט. הכניסו את `navigation` בסוף `[versions]` ואת שתי הגדרות הספריות בסוף `[libraries]`. שורות ההקשר עשויות להשתנות מתבנית לתבנית.
 

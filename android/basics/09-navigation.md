@@ -24,6 +24,12 @@ tags: [Android, Java, י״א, Fragments, Navigation, Back]
 | פתיחת ההוראות | מונה, הוראות | איך משחקים |
 | סגירת ההוראות | מונה | נסו לחזות לפני ההרצה |
 
+{% if site.lesson_player.published contains "mivney/navigation" %}
+בסרטון עקבו בנפרד אחרי `FirstFragment` ואחרי התצוגה שלו. מה מהם נוצר מחדש בחזרה מההוראות? לקריינות באנגלית או ברוסית בחרו **English** או **Русский** בתפריט **שפה**.
+
+{% include lesson-player.html id="mivney/navigation" lang=page.lang cinematic=true %}
+{% endif %}
+
 ## 1. יוצרים את מסך ההוראות
 
 הוסיפו ל־`strings.xml` את הכותרת והטקסט של מסך ההוראות ואת תווית כפתור החזרה.

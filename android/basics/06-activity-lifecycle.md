@@ -13,6 +13,12 @@ tags: [Android, Java, י״א, Activity, lifecycle, debugger]
 
 הגיעו ל־3 נקודות ב־`ScoreCounterLab`. לפני שתנסו, רשמו תחזית לשתי פעולות שונות. מה תראו אחרי מעבר למסך הבית וחזרה? מה תראו אחרי סיבוב המסך? בשיעור הזה נשאיר את הקוד כפי שהוא ונשתמש בנקודת עצירה כדי לבדוק את ההסבר.
 
+{% if site.lesson_player.published contains "mivney/activity-lifecycle" %}
+בסרטון עקבו אחרי המופע של `MainActivity`. מתי מופיע שדה `score` חדש? לקריינות באנגלית או ברוסית בחרו **English** או **Русский** בתפריט **שפה**.
+
+{% include lesson-player.html id="mivney/activity-lifecycle" lang=page.lang cinematic=true %}
+{% endif %}
+
 ## מחלקה אחת, כמה מופעים
 
 `MainActivity.java` מגדיר מחלקה. בכל פעם ש־Android יוצרת **מופע** שלה, המופע מקבל שדה `score` משלו שמתחיל ב־0. המערכת מזמנת מתודות של ה־Activity בהתאם למה שקורה במכשיר. מתודה שנקראת בעקבות אירוע כזה מכונה **callback**.

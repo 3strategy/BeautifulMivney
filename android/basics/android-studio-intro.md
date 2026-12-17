@@ -34,6 +34,16 @@ tags: [Android, Java, י״א, Android Studio, XML, View Binding, מתחילים]
 | מה קורה בלחיצה | **app > kotlin+java > החבילה של הפרויקט**. חפשו את המאזין של `binding.buttonPlus` ב־`MainActivity.java`. |
 | איפה הפעלתם View Binding | **Gradle Scripts > build.gradle.kts (Module :app)**. מצאו את `viewBinding = true`. |
 
+## איפה מסתתר מספר הגרסה?
+{: #version-catalog}
+
+פתחו את `build.gradle.kts` של המודול `app` וחפשו את השורה `implementation(libs.constraintlayout)`. כך ביקשנו מ־Gradle לצרף לפרויקט את הספרייה שמספקת את המכל החיצוני של המונה. איפה כתוב באיזו גרסה נשתמש?
+
+1. ב־**Gradle Scripts > libs.versions.toml** חפשו את `constraintlayout` בחלק `[libraries]`. קראו את השם שבמרכאות אחרי `version.ref`.
+2. עברו לחלק `[versions]` ומצאו את המספר ליד אותו שם. השוו עם בן הזוג והשאירו את הגרסה שלכם כפי שהיא.
+
+בשיעור 8 נוסיף שתי ספריות ניווט. אם שתיהן יפנו לאותו שם בקטלוג, כמה מספרי גרסה נצטרך לעדכן כשנשדרג אותן יחד?
+
 ## עוקבים אחרי כפתור אחד
 
 1. פתחו את הפריסה ב־**Split**. מצאו את כפתור ההוספה בתצוגה ואת `button_plus` ב־XML. בדקו מה כתוב במאפיין `android:text`.

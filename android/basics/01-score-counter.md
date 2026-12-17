@@ -37,7 +37,7 @@ tags: [Android, Java, י״א, XML, View Binding, מתחילים]
 
    ![אריח התבנית Basic Views Activity באשף יצירת הפרויקט]({{ '/assets/img/android-basics/basic-views-activity.png' | relative_url }})
 
-3. תנו לפרויקט שם, למשל `ScoreCounter`. בשדה **Language** בחרו **Java** ולחצו **Finish**.
+3. תנו לפרויקט שם, למשל `ScoreCounter`. בחרו **Java** בשדה **Language** ו־**Kotlin DSL** בשדה **Build configuration language**. לחצו **Finish**. את קוד האפליקציה נכתוב ב־Java. הגדרות הבנייה של Gradle יופיעו בקובצי `build.gradle.kts`.
 
    ![חלון יצירת פרויקט Basic Views Activity כאשר Java מסומנת בשדה Language]({{ '/assets/img/android-basics/basic-views-java.png' | relative_url }})
 
