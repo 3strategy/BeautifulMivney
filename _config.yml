@@ -144,6 +144,8 @@ navbar-links:
   סיכום:
     - שאלות בגרות לפי נושא: "/bagruyot/"
     - סיכום פעולות: "mivney/8summary/unit4-methods"
+    - דוגמאות קוד ב־Unit4: "mivney/8summary/unit4-examples"
+    - דף עזר ב־Unit4 להדפסה (PDF): "mivney/8summary/unit4-examples.pdf"
     - תבניות, פעולות עזר גיא אלרם: mivney/8summary/PeulotEzerGuyElram.pdf
     
 
@@ -725,6 +727,7 @@ exclude:
   - LICENSE
   - README.md
   - screenshot.png
+  - scripts/Export-LessonPdf.ps1
   - docs/
 
 plugins:

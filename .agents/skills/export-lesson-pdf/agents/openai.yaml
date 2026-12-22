@@ -1,0 +1,4 @@
+interface:
+  display_name: "Export Lesson PDF"
+  short_description: "Print Mivney or Yesodot Markdown lessons to A4 PDF"
+  default_prompt: "Use $export-lesson-pdf to regenerate the PDF beside the Markdown lesson I specify."
