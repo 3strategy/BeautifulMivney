@@ -1,6 +1,6 @@
 # Smartphone yearly-project rubric: versioned assessment
 
-Primary source: [Ministry smartphone 5-unit project rubric, תשפ״ז](https://meyda.education.gov.il/files/CSIT/smartphonesProject-5.pdf).
+Primary source: [Ministry smartphone 5-unit project rubric, תשפ״ז](https://meyda.education.gov.il/files/Pop/0files/CSIT/high-school/Smartphone-m-27.pdf).
 Verified 2026-12-02, pages 1–8. The [archived תשפ״ו rubric](https://xn--5dbqnj.xn--eebf2b.com/mivney/0minhalot/smartphonesProject-5Tashph2Tashpaz.pdf)
 is useful for historical review, not for counting current credits. Re-fetch the official
 file for each assessment year and inspect the visual tables: Hebrew PDF extraction may
