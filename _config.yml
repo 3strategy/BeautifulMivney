@@ -729,6 +729,9 @@ exclude:
   - screenshot.png
   - scripts/Export-LessonPdf.ps1
   - docs/
+  # Keep full Russian and Arabic exams in the repository for question extraction.
+  - 'bagruyot/**/RUS/full.pdf'
+  - 'bagruyot/**/ARB/full.pdf'
 
 plugins:
   - jekyll-paginate

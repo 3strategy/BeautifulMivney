@@ -7,6 +7,11 @@ menu_set: data-structures
 lang: ru
 direction: ltr
 full-width: true
+# Pages inside the Russian splits for the Java/C# section and part (б).
+russian_question_pages:
+  "2008.6.205/2": 3
+  "2008.6.205/3": 3
+  "2015.6.205/2б": 4
 ---
 
 [Назад к теме «Двоичное дерево»]({{ '/mivney/6binnode/Chapter6/' | relative_url }}){: data-sequence-nav="prev"}
@@ -20,6 +25,7 @@ full-width: true
 {: .box-note}
 Нажмите на номер задания, чтобы открыть PDF. Пометка **РУС** означает, что задание доступно на русском языке. Остальные ссылки ведут к материалам на иврите.
 
+{% local_russian_questions %}
 | Год | Вариант | Задание | Тема | Что нужно разобрать |
 |:---|:---|:---|:---|:---|
 | 2025 | 899271 | [1](https://יסודות.שלי.com/bagruyot/2025.6.271/q1.pdf) | Связный список | Удаление игр из каталога магазина |
@@ -130,5 +136,6 @@ full-width: true
 | 2002 | 899205 | [2](/bagruyot/2002.6.205/q2.pdf) | Двоичное дерево | Возрастающие и убывающие уровни |
 | 2002 | 899205 | [3](/bagruyot/2002.6.205/q3.pdf) | Классы | Реализация с помощью заданных методов |
 | 2002 | 899205 | [4](/bagruyot/2002.6.205/q4.pdf) | Алгоритмы | Трассировка операций с массивом |
+{% endlocal_russian_questions %}
 
 <script defer src="{{ '/assets/js/russian-questions.js' | relative_url }}"></script>

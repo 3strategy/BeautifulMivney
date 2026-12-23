@@ -89,10 +89,10 @@ lang: he
 | 2012 | 899205 | [22](/bagruyot/2012.6.205/q22.pdf) | מעקב מחלקות | A/B/Run - בנאים ופלט |
 | 2012 | 899205 | [23](/bagruyot/2012.6.205/q23.pdf) | תכנון מערכת | ספרייה ציבורית - Item/Book/TextBook/EdSoft |
 | 2012 | 899205 | [24](/bagruyot/2012.6.205/q24.pdf) | תכנון מחלקות | סדנאות במרכז לאמנות |
-| 2011 | 899205 | [21](/bagruyot/2011.6.205/full.pdf#page=46) | בנאים ודריסה | AA/BB - IsLike ופלט |
-| 2011 | 899205 | [22](/bagruyot/2011.6.205/full.pdf#page=48) | מעקב מחלקות | A/B/D/OopTest - עצמים ופלט |
-| 2011 | 899205 | [23](/bagruyot/2011.6.205/full.pdf#page=50) | מחלקות מופשטות | סדרות מספרים - ASeq/GSeq |
-| 2011 | 899205 | [24](/bagruyot/2011.6.205/full.pdf#page=54) | תכנון מערכת | מרפאה וטרינרית - חיות מחמד ווטרינרים |
+| 2011 | 899205 | [21](/bagruyot/2011.6.205/oop/q21.pdf) | בנאים ודריסה | AA/BB - IsLike ופלט |
+| 2011 | 899205 | [22](/bagruyot/2011.6.205/oop/q22.pdf) | מעקב מחלקות | A/B/D/OopTest - עצמים ופלט |
+| 2011 | 899205 | [23](/bagruyot/2011.6.205/oop/q23.pdf) | מחלקות מופשטות | סדרות מספרים - ASeq/GSeq |
+| 2011 | 899205 | [24](/bagruyot/2011.6.205/oop/q24.pdf) | תכנון מערכת | מרפאה וטרינרית - חיות מחמד ווטרינרים |
 | 2010 | 899205 | [21](/bagruyot/2010.6.205/q21.pdf) | ירושה ופולימורפיזם | גן חיות ZooZoo - Animal/Reptile/Fish |
 | 2010 | 899205 | [22](/bagruyot/2010.6.205/q22.pdf) | ממשקים ו-UML | WhatOp/WhatClass - מימוש פעולות |
 | 2010 | 899205 | [23](/bagruyot/2010.6.205/q23.pdf) | עקרונות OOP | encapsulation / inheritance / polymorphism |
@@ -109,24 +109,24 @@ lang: he
 | 2007 | 899205 | [22](/bagruyot/2007.6.205/q22.pdf) | היררכיית מחלקות | מוזאון - Exhibit/Painting/Statue/Photograph |
 | 2007 | 899205 | [23](/bagruyot/2007.6.205/q23.pdf) | ממשקים וירושה | פרויקט טלפונים - Phone/CellPhone |
 | 2007 | 899205 | [24](/bagruyot/2007.6.205/q24.pdf) | מעקב מבני עצמים | Base/Derived/MainApp |
-| 2006 | 899205 | [21](/bagruyot/2006.6.205/full.pdf#page=24) | מעקב מחלקות | Basis/SingleOne/MultiOne/Test |
-| 2006 | 899205 | [22](/bagruyot/2006.6.205/full.pdf#page=26) | ממשקים ומימוש | IFirst/ISecond/IThird עם AAA/BBB/CCC |
-| 2006 | 899205 | [23](/bagruyot/2006.6.205/full.pdf#page=28) | תכנון מחלקות | Point/Line/Drawing |
-| 2006 | 899205 | [24](/bagruyot/2006.6.205/full.pdf#page=30) | תכנון מערכת | איגוד כדורסל - Player/Team/Union |
-| 2005 | 899205 | [25](/bagruyot/2005.6.205/full.pdf#page=30) | בנאים וירושה | Stam/B/C - מעקב ותקינות קוד |
-| 2005 | 899205 | [26](/bagruyot/2005.6.205/full.pdf#page=32) | מעקב מחלקות | NameA/NameB/NameC/Test |
-| 2005 | 899205 | [27](/bagruyot/2005.6.205/full.pdf#page=34) | תכנון מחלקות | Taxi/TaxiStation |
-| 2005 | 899205 | [28](/bagruyot/2005.6.205/full.pdf#page=36) | מחלקה מספרית | Rational - מימוש פעולות |
-| 2004 | 899205 | [21](/bagruyot/2004.6.205/full.pdf#page=22) | יחסים בין מחלקות | A/B/C - ירושה והרשאות |
-| 2004 | 899205 | [22](/bagruyot/2004.6.205/full.pdf#page=24) | מעקב מחלקות | A/B/C - פלט תוכנית |
-| 2004 | 899205 | [23](/bagruyot/2004.6.205/full.pdf#page=25) | תכנון מערכת | מפעילי רשת סלולרית |
-| 2004 | 899205 | [24](/bagruyot/2004.6.205/full.pdf#page=26) | תכנון מחלקות | משחק קלפים - Card/Player/Collection |
-| 2003 | 899205 | [21](/bagruyot/2003.6.205/full.pdf#page=20) | מחלקות ובנאים | CTest/CQuiz - ניתוח קוד |
-| 2003 | 899205 | [22](/bagruyot/2003.6.205/full.pdf#page=22) | מעקב מחלקות | CTwin - פלט ובנאים |
-| 2003 | 899205 | [23](/bagruyot/2003.6.205/full.pdf#page=24) | תכנון מערכת | כנסת-ידע - CKnesset/CParty |
-| 2003 | 899205 | [24](/bagruyot/2003.6.205/full.pdf#page=26) | תכנון מחלקות | משקאות - CBottle |
-| 2002 | 899205 | [21](/bagruyot/2002.6.205/full.pdf#page=21) | מעקב מחלקות | X/Y - בנאים ומעתיקים |
-| 2002 | 899205 | [22](/bagruyot/2002.6.205/full.pdf#page=22) | ירושה ותכנון מחלקות | צעצועים - Dolly/Safari |
-| 2002 | 899205 | [23](/bagruyot/2002.6.205/full.pdf#page=24) | מחלקות ועקרונות OOP | Stam/Davar - ניתוח פעולות |
-| 2002 | 899205 | [24](/bagruyot/2002.6.205/full.pdf#page=26) | תכנון מערכת | מילון אנגלי-אנגלי ממוחשב |
+| 2006 | 899205 | [21](/bagruyot/2006.6.205/q21.pdf) | מעקב מחלקות | Basis/SingleOne/MultiOne/Test |
+| 2006 | 899205 | [22](/bagruyot/2006.6.205/q22.pdf) | ממשקים ומימוש | IFirst/ISecond/IThird עם AAA/BBB/CCC |
+| 2006 | 899205 | [23](/bagruyot/2006.6.205/q23.pdf) | תכנון מחלקות | Point/Line/Drawing |
+| 2006 | 899205 | [24](/bagruyot/2006.6.205/q24.pdf) | תכנון מערכת | איגוד כדורסל - Player/Team/Union |
+| 2005 | 899205 | [25](/bagruyot/2005.6.205/q25.pdf) | בנאים וירושה | Stam/B/C - מעקב ותקינות קוד |
+| 2005 | 899205 | [26](/bagruyot/2005.6.205/q26.pdf) | מעקב מחלקות | NameA/NameB/NameC/Test |
+| 2005 | 899205 | [27](/bagruyot/2005.6.205/q27.pdf) | תכנון מחלקות | Taxi/TaxiStation |
+| 2005 | 899205 | [28](/bagruyot/2005.6.205/q28.pdf) | מחלקה מספרית | Rational - מימוש פעולות |
+| 2004 | 899205 | [21](/bagruyot/2004.6.205/q21.pdf) | יחסים בין מחלקות | A/B/C - ירושה והרשאות |
+| 2004 | 899205 | [22](/bagruyot/2004.6.205/q22.pdf) | מעקב מחלקות | A/B/C - פלט תוכנית |
+| 2004 | 899205 | [23](/bagruyot/2004.6.205/q23.pdf) | תכנון מערכת | מפעילי רשת סלולרית |
+| 2004 | 899205 | [24](/bagruyot/2004.6.205/q24.pdf) | תכנון מחלקות | משחק קלפים - Card/Player/Collection |
+| 2003 | 899205 | [21](/bagruyot/2003.6.205/q21.pdf) | מחלקות ובנאים | CTest/CQuiz - ניתוח קוד |
+| 2003 | 899205 | [22](/bagruyot/2003.6.205/q22.pdf) | מעקב מחלקות | CTwin - פלט ובנאים |
+| 2003 | 899205 | [23](/bagruyot/2003.6.205/q23.pdf) | תכנון מערכת | כנסת-ידע - CKnesset/CParty |
+| 2003 | 899205 | [24](/bagruyot/2003.6.205/q24.pdf) | תכנון מחלקות | משקאות - CBottle |
+| 2002 | 899205 | [21](/bagruyot/2002.6.205/q21.pdf) | מעקב מחלקות | X/Y - בנאים ומעתיקים |
+| 2002 | 899205 | [22](/bagruyot/2002.6.205/q22.pdf) | ירושה ותכנון מחלקות | צעצועים - Dolly/Safari |
+| 2002 | 899205 | [23](/bagruyot/2002.6.205/q23.pdf) | מחלקות ועקרונות OOP | Stam/Davar - ניתוח פעולות |
+| 2002 | 899205 | [24](/bagruyot/2002.6.205/q24.pdf) | תכנון מערכת | מילון אנגלי-אנגלי ממוחשב |
 
